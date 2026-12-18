@@ -1,0 +1,116 @@
+{
+  "sample": "bare suspended monolayer MoSe2 on 200 nm holey SiNx (T_mount = 77.0 K, CW)",
+  "source_csv": "data/raw/starter/figure-s10-cw-mose2-eels.csv",
+  "vibronic_inversion": {
+    "model": "O'Donnell-Chen (1991) with Tongay et al. (Nano Lett. 2012) 1L MoSe2 parameters",
+    "S_huang_rhys": 1.93,
+    "avg_phonon_energy_eV": 0.0116,
+    "dE_A_dP_meV_per_mW": -5.776746801630854,
+    "E_A_linear_R2": 0.9786868988679559,
+    "dT_dP_ols_K_per_mW": 17.875200995734833,
+    "dT_dP_origin_constrained_K_per_mW": 16.649835607026766,
+    "published_slope_K_per_mW": 17.0
+  },
+  "pde_comparison": {
+    "unfitted_eta1_hole_mean_slope_K_per_mW": 64.3740521777293,
+    "unfitted_eta1_hole_center_slope_K_per_mW": 75.49520613265081,
+    "unfitted_eta1_hole_rim_slope_K_per_mW": 53.55522880835823,
+    "fitted_parameter_id": "eta_deliv_cw_fitted",
+    "eta_deliv_theory_table": 0.2623,
+    "eta_deliv_pde_exact_for_17K_per_mW": 0.2640815580952551,
+    "pde_cw_calibrated_hole_mean_slope_K_per_mW": 16.885313886218395,
+    "pde_cw_calibrated_hole_center_slope_K_per_mW": 19.802392568594303,
+    "pde_cw_calibrated_with_radiation_at_27p5mW_slope_K_per_mW": 16.88068454424079,
+    "cw_consistent_eta_deliv_bounds": [
+      0.0886,
+      0.6909
+    ]
+  },
+  "anti_circularity_statement": "eta_deliv_cw_fitted (0.2623 nominal; 0.2641 exact PDE inversion) is explicitly fitted solely to reproduce the independent 77 K bare-MoSe2 CW EELS slope (~17 K/mW) because specimen_plane_pulse_power_mW is blank in published-exposure-metadata.csv. Therefore, agreement with 17 K/mW is a calibration anchor rather than an independent validation. Crucially, the primary pulse-width ratio R = dT(300 us) / dT(10 ms) cancels eta_deliv algebraically and is strictly invariant between CW-calibrated and unfitted (eta=1) runs.",
+  "data_points": [
+    {
+      "reported_laser_power_mW": 0.0,
+      "approx_exciton_A_peak_eV": 1.56,
+      "T_exp_vibronic_K": 77.0,
+      "dT_exp_vibronic_K": 0.0,
+      "dT_published_17K_per_mW_K": 0.0,
+      "dT_pde_cw_calibrated_mean_K": 0.0,
+      "dT_pde_cw_calibrated_center_K": 0.0,
+      "dT_pde_unfitted_eta1_mean_K": 0.0,
+      "T_pde_cw_calibrated_mean_K": 77.0,
+      "T_adjusted_298K_ref_K": 298.0
+    },
+    {
+      "reported_laser_power_mW": 5.4,
+      "approx_exciton_A_peak_eV": 1.541,
+      "T_exp_vibronic_K": 142.34685313649567,
+      "dT_exp_vibronic_K": 65.34685313649567,
+      "dT_published_17K_per_mW_K": 91.80000000000001,
+      "dT_pde_cw_calibrated_mean_K": 91.18069498557934,
+      "dT_pde_cw_calibrated_center_K": 106.93291987040925,
+      "dT_pde_unfitted_eta1_mean_K": 347.61988175973823,
+      "T_pde_cw_calibrated_mean_K": 168.18069498557935,
+      "T_adjusted_298K_ref_K": 389.18069498557935
+    },
+    {
+      "reported_laser_power_mW": 9.2,
+      "approx_exciton_A_peak_eV": 1.513,
+      "T_exp_vibronic_K": 230.46281331537338,
+      "dT_exp_vibronic_K": 153.46281331537338,
+      "dT_published_17K_per_mW_K": 156.39999999999998,
+      "dT_pde_cw_calibrated_mean_K": 155.3448877532092,
+      "dT_pde_cw_calibrated_center_K": 182.18201163106758,
+      "dT_pde_unfitted_eta1_mean_K": 592.2412800351095,
+      "T_pde_cw_calibrated_mean_K": 232.3448877532092,
+      "T_adjusted_298K_ref_K": 453.3448877532092
+    },
+    {
+      "reported_laser_power_mW": 13.5,
+      "approx_exciton_A_peak_eV": 1.505,
+      "T_exp_vibronic_K": 255.1376258924513,
+      "dT_exp_vibronic_K": 178.1376258924513,
+      "dT_published_17K_per_mW_K": 229.5,
+      "dT_pde_cw_calibrated_mean_K": 227.95173746394832,
+      "dT_pde_cw_calibrated_center_K": 267.33229967602307,
+      "dT_pde_unfitted_eta1_mean_K": 869.0497043993455,
+      "T_pde_cw_calibrated_mean_K": 304.95173746394835,
+      "T_adjusted_298K_ref_K": 525.9517374639483
+    },
+    {
+      "reported_laser_power_mW": 16.1,
+      "approx_exciton_A_peak_eV": 1.484,
+      "T_exp_vibronic_K": 319.449188060749,
+      "dT_exp_vibronic_K": 242.449188060749,
+      "dT_published_17K_per_mW_K": 273.70000000000005,
+      "dT_pde_cw_calibrated_mean_K": 271.8535535681162,
+      "dT_pde_cw_calibrated_center_K": 318.81852035436833,
+      "dT_pde_unfitted_eta1_mean_K": 1036.4222400614417,
+      "T_pde_cw_calibrated_mean_K": 348.8535535681162,
+      "T_adjusted_298K_ref_K": 569.8535535681162
+    },
+    {
+      "reported_laser_power_mW": 23.5,
+      "approx_exciton_A_peak_eV": 1.429,
+      "T_exp_vibronic_K": 486.41112586182123,
+      "dT_exp_vibronic_K": 409.41112586182123,
+      "dT_published_17K_per_mW_K": 399.5,
+      "dT_pde_cw_calibrated_mean_K": 396.8048763261323,
+      "dT_pde_cw_calibrated_center_K": 465.35622536196615,
+      "dT_pde_unfitted_eta1_mean_K": 1512.7902261766385,
+      "T_pde_cw_calibrated_mean_K": 473.8048763261323,
+      "T_adjusted_298K_ref_K": 694.8048763261322
+    },
+    {
+      "reported_laser_power_mW": 27.5,
+      "approx_exciton_A_peak_eV": 1.404,
+      "T_exp_vibronic_K": 561.9860140521725,
+      "dT_exp_vibronic_K": 484.98601405217255,
+      "dT_published_17K_per_mW_K": 467.5,
+      "dT_pde_cw_calibrated_mean_K": 464.34613187100587,
+      "dT_pde_cw_calibrated_center_K": 544.5657956363433,
+      "dT_pde_unfitted_eta1_mean_K": 1770.2864348875557,
+      "T_pde_cw_calibrated_mean_K": 541.3461318710058,
+      "T_adjusted_298K_ref_K": 762.3461318710058
+    }
+  ]
+}

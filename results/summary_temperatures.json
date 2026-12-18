@@ -1,0 +1,283 @@
+{
+  "zero_power": {
+    "P_nom_W": 0.0,
+    "T0_K": 298.0,
+    "max_abs_deviation_from_T0_K": 0.0,
+    "passed_exact": true
+  },
+  "case1_graphene_10ms": {
+    "pulse_width_s": 0.01,
+    "P_nom_W": 0.0092,
+    "eta_deliv_cw_fitted": 0.2623,
+    "P_abs_total_cw_calibrated_W": 0.000175787478334948,
+    "P_abs_hole_cw_calibrated_W": 2.619016032709962e-05,
+    "end_of_pulse_nominal_K": {
+      "T_center_K": 400.8491825253318,
+      "T_hole_mean_K": 398.112093153658,
+      "T_rim_K": 395.3924953359212,
+      "T_support_rim_K": 393.53290087198104,
+      "dT_center_K": 102.84918252533183,
+      "dT_hole_mean_K": 100.11209315365802,
+      "dT_rim_K": 97.39249533592117,
+      "dT_center_to_rim_K": 5.456687189410658
+    },
+    "end_of_pulse_cw_consistent_envelope_K": {
+      "T_hole_mean_range_K": [
+        329.6519399774363,
+        468.9487260482702
+      ],
+      "T_center_range_K": [
+        330.41422001712476,
+        471.66077035902725
+      ],
+      "coherent_corner_mean_range_K": [
+        348.7179859536513,
+        448.66221909251146
+      ]
+    },
+    "end_of_pulse_with_radiation_K": {
+      "T_center_K": 400.60504088806664,
+      "T_hole_mean_K": 397.86799029161875,
+      "E_rad_fraction_of_E_in": 0.012258824194922935
+    },
+    "end_of_pulse_unfitted_eta1_reference_K": {
+      "T_center_K": 690.105156406145,
+      "T_hole_mean_K": 679.6701988320931,
+      "dT_center_to_rim_K": 20.8032298490686
+    },
+    "cooling_times_s": {
+      "hole_center_t50_s": 5.1849876150861536e-05,
+      "hole_center_t90_s": 0.00280433154714746,
+      "hole_mean_t50_s": 5.923571770345539e-05,
+      "hole_mean_t90_s": 0.002881237505626841,
+      "support_rim_t50_s": 7.409427802634602e-05,
+      "support_rim_t90_s": 0.003019136464468861
+    },
+    "thermal_dose_Ks": {
+      "hole_mean_during_pulse_Ks": 0.9225677564441925,
+      "hole_mean_cooling_tail_Ks": 0.0880835306485758,
+      "hole_mean_total_Ks": 1.0106512870927684,
+      "hole_center_during_pulse_Ks": 0.9499385172060365,
+      "hole_center_cooling_tail_Ks": 0.08808366793911006,
+      "hole_center_total_Ks": 1.0380221851451465
+    },
+    "arrhenius_dose_center_s": {
+      "Ea_0p5eV": 4.240309816293685e-09,
+      "Ea_1p0eV": 1.770530269495276e-15,
+      "Ea_1p5eV": 8.005265055340481e-22
+    },
+    "energy_balance": {
+      "E_in_J": 1.75787478334948e-06,
+      "E_stored_end_J": 1.2223682017366644e-12,
+      "E_sink_J": 1.7578735601219951e-06,
+      "E_rad_J": 0.0,
+      "residual_J": 8.592829494957288e-16,
+      "relative_error": 4.88819202388488e-10
+    }
+  },
+  "case2_mose2_10ms": {
+    "pulse_width_s": 0.01,
+    "P_nom_W": 0.0092,
+    "eta_deliv_cw_fitted": 0.2623,
+    "P_abs_total_cw_calibrated_W": 0.0002561939682096048,
+    "P_abs_hole_cw_calibrated_W": 3.8192032725654966e-05,
+    "end_of_pulse_nominal_K": {
+      "T_center_K": 621.9604641758519,
+      "T_hole_mean_K": 541.838299294738,
+      "T_rim_K": 463.8942705927591,
+      "T_support_rim_K": 455.7769044092739,
+      "dT_center_K": 323.9604641758519,
+      "dT_hole_mean_K": 243.83829929473802,
+      "dT_rim_K": 165.89427059275906,
+      "dT_center_to_rim_K": 158.06619358309283
+    },
+    "end_of_pulse_cw_consistent_envelope_K": {
+      "T_hole_mean_range_K": [
+        382.25319465063365,
+        711.9153151098085
+      ],
+      "T_center_range_K": [
+        411.32444648348985,
+        876.872323424395
+      ],
+      "coherent_corner_mean_range_K": [
+        431.4089519578466,
+        675.3945470211427
+      ]
+    },
+    "end_of_pulse_with_radiation_K": {
+      "T_center_K": 621.4641313057531,
+      "T_hole_mean_K": 541.3471944936662,
+      "E_rad_fraction_of_E_in": 0.014618304240434964
+    },
+    "end_of_pulse_unfitted_eta1_reference_K": {
+      "T_center_K": 1533.0761119933352,
+      "T_hole_mean_K": 1227.616085759581,
+      "dT_center_to_rim_K": 602.616063984341
+    },
+    "cooling_times_s": {
+      "hole_center_t50_s": 1.4822756259280217e-07,
+      "hole_center_t90_s": 0.0012643173328890764,
+      "hole_mean_t50_s": 5.694127854509595e-06,
+      "hole_mean_t90_s": 0.0020329720937874887,
+      "support_rim_t50_s": 8.411320014253307e-05,
+      "support_rim_t90_s": 0.003414582855213143
+    },
+    "thermal_dose_Ks": {
+      "hole_mean_during_pulse_Ks": 2.297506931092603,
+      "hole_mean_cooling_tail_Ks": 0.16495380393528064,
+      "hole_mean_total_Ks": 2.4624607350278835,
+      "hole_center_during_pulse_Ks": 3.098719542612164,
+      "hole_center_cooling_tail_Ks": 0.16496306434883148,
+      "hole_center_total_Ks": 3.2636826069609954
+    },
+    "arrhenius_dose_center_s": {
+      "Ea_0p5eV": 7.329968657010707e-07,
+      "Ea_1p0eV": 5.608791484207155e-11,
+      "Ea_1p5eV": 4.411884044942072e-15
+    },
+    "energy_balance": {
+      "E_in_J": 2.561939682096048e-06,
+      "E_stored_end_J": 1.0552838852059356e-11,
+      "E_sink_J": 2.5619291324204987e-06,
+      "E_rad_J": 0.0,
+      "residual_J": -3.1633025632780715e-15,
+      "relative_error": 1.234729523643593e-09
+    }
+  },
+  "case3_mose2_300us": {
+    "pulse_width_s": 0.0003,
+    "P_nom_W": 0.0092,
+    "eta_deliv_cw_fitted": 0.2623,
+    "P_abs_total_cw_calibrated_W": 0.0002561939682096048,
+    "P_abs_hole_cw_calibrated_W": 3.8192032725654966e-05,
+    "end_of_pulse_nominal_K": {
+      "T_center_K": 565.130458910003,
+      "T_hole_mean_K": 485.0100832946101,
+      "T_rim_K": 407.06784496215647,
+      "T_support_rim_K": 398.95065263990875,
+      "dT_center_K": 267.130458910003,
+      "dT_hole_mean_K": 187.0100832946101,
+      "dT_rim_K": 109.06784496215649,
+      "dT_center_to_rim_K": 158.0626139478465
+    },
+    "end_of_pulse_cw_consistent_envelope_K": {
+      "T_hole_mean_range_K": [
+        368.5671522105755,
+        632.9113175519665
+      ],
+      "T_center_range_K": [
+        397.6379572616054,
+        819.7297342215421
+      ],
+      "coherent_corner_mean_range_K": [
+        413.75825536185107,
+        576.0341555180844
+      ]
+    },
+    "end_of_pulse_with_radiation_K": {
+      "T_center_K": 565.1064330733999,
+      "T_hole_mean_K": 484.98946082211137,
+      "E_rad_fraction_of_E_in": 0.010097808449063597
+    },
+    "end_of_pulse_unfitted_eta1_reference_K": {
+      "T_center_K": 1316.4157792985247,
+      "T_hole_mean_K": 1010.962574512429,
+      "dT_center_to_rim_K": 602.6024168808483
+    },
+    "cooling_times_s": {
+      "hole_center_t50_s": 7.697444367689122e-08,
+      "hole_center_t90_s": 8.17239595754403e-05,
+      "hole_mean_t50_s": 3.414982682002214e-07,
+      "hole_mean_t90_s": 0.00015592594356595273,
+      "support_rim_t50_s": 1.5909599279241197e-05,
+      "support_rim_t90_s": 0.00038476494646295256
+    },
+    "thermal_dose_Ks": {
+      "hole_mean_during_pulse_Ks": 0.05099324117246627,
+      "hole_mean_cooling_tail_Ks": 0.022865043138985623,
+      "hole_mean_total_Ks": 0.07385828431145189,
+      "hole_center_during_pulse_Ks": 0.0750224144721381,
+      "hole_center_cooling_tail_Ks": 0.022872529967323127,
+      "hole_center_total_Ks": 0.09789494443946123
+    },
+    "arrhenius_dose_center_s": {
+      "Ea_0p5eV": 7.934255608612231e-09,
+      "Ea_1p0eV": 2.1939161605401902e-13,
+      "Ea_1p5eV": 6.380853658129558e-18
+    },
+    "energy_balance": {
+      "E_in_J": 7.685819046288144e-08,
+      "E_stored_end_J": 3.326993303770472e-10,
+      "E_sink_J": 7.652549122606993e-08,
+      "E_rad_J": 0.0,
+      "residual_J": -9.356553575475576e-17,
+      "relative_error": 1.2173788530702281e-09
+    }
+  },
+  "pulse_width_comparison_mose2_300us_vs_10ms": {
+    "pulse_energy_ratio": 0.029999999999999995,
+    "R_hole_mean_nominal": 0.766943026733314,
+    "R_hole_mean_physical_envelope": [
+      0.6429391599441552,
+      0.941261494181964
+    ],
+    "R_center_nominal": 0.8245773433791584,
+    "R_center_physical_envelope": [
+      0.6892999855676727,
+      0.9634102683910817
+    ],
+    "R_rim_nominal": 0.6574539589127744,
+    "R_hole_mean_with_radiation": 0.7684060677633098,
+    "R_hole_mean_unfitted_eta1": 0.7669430267333139,
+    "peak_reduction_pct_hole_mean": 23.305697326668597,
+    "peak_reduction_pct_center": 17.542265662084155,
+    "thermal_dose_ratio_hole_mean_total": 0.029993690157506435,
+    "thermal_dose_ratio_hole_mean_during_pulse": 0.022195032573075164,
+    "arrhenius_dose_ratio_center": {
+      "Ea_0p5eV": 0.01082440591478322,
+      "Ea_1p0eV": 0.0039115666302048605,
+      "Ea_1p5eV": 0.0014462877068232964
+    }
+  },
+  "stretch_goal_center_to_edge_300us": {
+    "1d_radial_pde_nominal_K": 158.0626139478465,
+    "1d_radial_pde_10ms_nominal_K": 158.06619358309283,
+    "1d_radial_cw_consistent_envelope_K": [
+      57.48344882532822,
+      385.9700802533516
+    ],
+    "1d_radial_unfitted_eta1_K": 602.6024168808483,
+    "1d_radial_graphene_10ms_K": 5.456687189410658,
+    "2d_elliptical_homogenized_300us": {
+      "T_center_K": 572.1643497833421,
+      "T_hole_mean_K": 491.2775776639374,
+      "T_rim_major_K": 415.59815850558147,
+      "T_rim_minor_K": 413.4902237536663,
+      "center_minus_rim_mean_K": 159.10098052911542,
+      "center_minus_rim_major_K": 156.56619127776065,
+      "center_minus_rim_minor_K": 158.6741260296758,
+      "rim_anisotropy_major_minus_minor_K": 2.10793475191511,
+      "R_hole_mean_2d": 0.7684546897460145,
+      "R_center_2d": 0.8247945517166121,
+      "radial_symmetry_error_pct_center_dT": 2.6331294836388857,
+      "radial_symmetry_error_pct_R_mean": 0.1971023870103056,
+      "energy_balance_rel_err": 2.376771964260249e-08
+    },
+    "2d_elliptical_explicit_hole_array_300us": {
+      "T_center_K": 560.8361904794253,
+      "T_hole_mean_K": 483.23113854254757,
+      "center_minus_rim_mean_K": 157.14037364656275,
+      "rim_anisotropy_major_minus_minor_K": 1.885721465495294,
+      "energy_balance_rel_err": 7.484847183225333e-08
+    }
+  },
+  "optics_and_beam_partition": {
+    "central_hole_fraction": 0.1492649687784828,
+    "neighbor_holes_fraction": 0.10506621381265815,
+    "total_holes_fraction": 0.25433118259114096,
+    "supported_web_fraction": 0.745668817408859,
+    "porosity_geometric": 0.242406840554768,
+    "n_neighbor_holes_integrated": 176.0
+  }
+}

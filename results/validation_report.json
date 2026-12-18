@@ -1,0 +1,91 @@
+{
+  "zero_power_check": {
+    "P_nom_W": 0.0,
+    "T0_K": 298.0,
+    "max_abs_deviation_from_T0_K": 0.0,
+    "passed_exact": true
+  },
+  "short_time_energy_balance_check": {
+    "dt_s": 1e-11,
+    "numerical_dT_dt_hole_mean_K_per_s": 2431230265.8838897,
+    "analytical_P_abs_hole_over_C_hole_K_per_s": 2431380318.006168,
+    "relative_error": 6.171478857789818e-05,
+    "passed": true
+  },
+  "global_pde_energy_conservation": {
+    "case1_graphene_10ms_rel_err": 4.88819202388488e-10,
+    "case2_mose2_10ms_rel_err": 1.234729523643593e-09,
+    "case3_mose2_300us_rel_err": 1.2173788530702281e-09,
+    "2d_elliptical_case3_rel_err": 2.376771964260249e-08,
+    "2d_explicit_hole_array_rel_err": 7.484847183225333e-08,
+    "all_passed_under_1e_4": true
+  },
+  "spatial_mesh_convergence": {
+    "levels": [
+      {
+        "refinement_factor": 1,
+        "n_dof": 100,
+        "dT_center_K": 267.5693513835662,
+        "dT_hole_mean_K": 187.5767140211955,
+        "energy_rel_err": 7.544374740305535e-12
+      },
+      {
+        "refinement_factor": 2,
+        "n_dof": 200,
+        "dT_center_K": 267.20967529523705,
+        "dT_hole_mean_K": 187.10925008455246,
+        "energy_rel_err": 2.3753208732885297e-10
+      },
+      {
+        "refinement_factor": 4,
+        "n_dof": 400,
+        "dT_center_K": 267.11039800707687,
+        "dT_hole_mean_K": 186.98304071964074,
+        "energy_rel_err": 3.327122307799953e-11
+      }
+    ],
+    "observed_convergence_order": 1.8571626379410118,
+    "fine_rel_diff": 0.0003716713722149844,
+    "passed": true
+  },
+  "temporal_tolerance_convergence": {
+    "levels": [
+      {
+        "rtol": 0.0001,
+        "atol": 1e-06,
+        "dT_center_K": 267.21003240457173,
+        "energy_rel_err": 6.044454146627218e-10
+      },
+      {
+        "rtol": 1e-06,
+        "atol": 1e-08,
+        "dT_center_K": 267.2096698268131,
+        "energy_rel_err": 2.1299444408530303e-11
+      },
+      {
+        "rtol": 1e-09,
+        "atol": 1e-11,
+        "dT_center_K": 267.2096752648504,
+        "energy_rel_err": 1.1003504682677692e-13
+      }
+    ],
+    "loose_vs_tight_rel_diff": 1.3365523572643972e-06,
+    "passed": true
+  },
+  "2d_vs_1d_radial_symmetry_verification": {
+    "center_dT_rel_diff_pct": 2.6331294836388857,
+    "R_mean_rel_diff_pct": 0.1971023870103056,
+    "rim_anisotropy_K": 2.10793475191511
+  },
+  "optical_tmm_bare_sinx_40deg": {
+    "R": 0.007834518351316417,
+    "T": 0.9918967922268136,
+    "A": 0.000268689421869972,
+    "R_s": 0.012676090526730592,
+    "T_s": 0.9870246154800647,
+    "A_s": 0.00029929399320471894,
+    "R_p": 0.0029929461759022422,
+    "T_p": 0.9967689689735625,
+    "A_p": 0.0002380848505352251
+  }
+}

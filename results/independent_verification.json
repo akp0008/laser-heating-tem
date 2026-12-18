@@ -1,0 +1,259 @@
+{
+  "timestamp_utc": "2026-12-18T01:43:52Z",
+  "verifier": "@experiment (independent from-scratch verification engine; zero shared solver code)",
+  "overall_status": "ALL_PASS",
+  "n_passed": 8,
+  "n_total": 8,
+  "actionable_findings": [],
+  "checks": [
+    {
+      "check_id": "1_optics_gaussian_hole_partition",
+      "passed": true,
+      "details": {
+        "w_x_um": 3.7,
+        "w_y_um": 5.2,
+        "w_eff_um": 4.38634,
+        "indep_f_hole_2d": 0.14926497,
+        "theory_f_hole": 0.149265,
+        "calc_f_hole": 0.1492649687784828,
+        "abs_diff_indep_vs_calc": 8.326672684688674e-17,
+        "indep_f_hole_axisym": 0.149918,
+        "indep_f_neighbors": 0.105066,
+        "calc_f_neighbors": 0.105066,
+        "indep_f_web": 0.745669,
+        "indep_phi": 0.242407,
+        "indep_eta_por": 0.609779
+      },
+      "note": "Verified Wu et al. (2018) 1/e^2 radii (3.7, 5.2) um without tilt double-counting; exact 2D overlap matches both theory and results/ to machine precision."
+    },
+    {
+      "check_id": "2_optics_coherent_tmm_absorptance",
+      "passed": true,
+      "details": {
+        "indep_TMM_40deg_Gr_1L": 0.02382,
+        "indep_TMM_40deg_MoSe2_1L": 0.06177,
+        "indep_TMM_40deg_aWSex": 0.05157,
+        "indep_TMM_40deg_SiNx_200nm": 0.000207,
+        "indep_TMM_40deg_WSex_Gr_susp": 0.07273,
+        "theory_WSex_Gr_susp": 0.07271,
+        "indep_TMM_40deg_WSex_Gr_on_SiNx": 0.07268,
+        "indep_TMM_40deg_WSex_MoSe2_susp": 0.10605,
+        "theory_WSex_MoSe2_susp": 0.10603,
+        "indep_TMM_40deg_WSex_MoSe2_on_SiNx": 0.1065
+      },
+      "note": "Independent 2x2 Abeles TMM reproduces theory Table 2 to <=0.00002 and confirms 200 nm SiNx half-wave absentee-layer resonance."
+    },
+    {
+      "check_id": "3_single_mode_thresholds_and_nonuniqueness",
+      "passed": true,
+      "details": {
+        "tau_thresholds": {
+          "delta_1pct": {
+            "indep_tau_us": 65.1442,
+            "theory_tau_us": 65.144,
+            "abs_diff_us": 0.0002
+          },
+          "delta_5pct": {
+            "indep_tau_us": 100.1425,
+            "theory_tau_us": 100.142,
+            "abs_diff_us": 0.0005
+          },
+          "delta_10pct": {
+            "indep_tau_us": 130.2883,
+            "theory_tau_us": 130.288,
+            "abs_diff_us": 0.0003
+          },
+          "delta_25pct": {
+            "indep_tau_us": 216.4043,
+            "theory_tau_us": 216.404,
+            "abs_diff_us": 0.0003
+          },
+          "delta_50pct": {
+            "indep_tau_us": 432.8085,
+            "theory_tau_us": 432.809,
+            "abs_diff_us": 0.0005
+          },
+          "delta_75pct": {
+            "indep_tau_us": 1042.9006,
+            "theory_tau_us": 1042.901,
+            "abs_diff_us": 0.0004
+          },
+          "delta_90pct": {
+            "indep_tau_us": 2952.4357,
+            "theory_tau_us": 2952.436,
+            "abs_diff_us": 0.0003
+          },
+          "delta_95pct": {
+            "indep_tau_us": 8552.1673,
+            "theory_tau_us": 8552.167,
+            "abs_diff_us": 0.0003
+          }
+        },
+        "short_time_slope_rel_err": 6.366155817902984e-06,
+        "energy_conservation_dose_rel_err": 1.2613817336563454e-05,
+        "nonuniqueness_csv_rows_checked": 42,
+        "nonuniqueness_max_R_abs_err": 2.220446049250313e-16,
+        "fast_limit_R_1us": 1.0,
+        "slow_limit_R_100s": 0.03000146
+      },
+      "note": "All 8 R(tau) thresholds verified to <0.001 us; all 42 CW-matched non-uniqueness rows in results/nonuniqueness_models.csv match exact multi-mode formula to <1e-12."
+    },
+    {
+      "check_id": "4_cw_77K_eels_slope_and_calibration",
+      "passed": true,
+      "details": {
+        "indep_eels_inversion": {
+          "n_points": 7,
+          "dE_dP_meV_per_mW": -5.7767,
+          "r2_linear_E_vs_P": 0.97869,
+          "vibronic_dE_dT_asymp_meV_per_K": -0.3326,
+          "inferred_temperatures_K": [
+            77.0,
+            142.3469,
+            230.4628,
+            255.1376,
+            319.4492,
+            486.4111,
+            561.986
+          ],
+          "dT_dP_ols_K_per_mW": 17.8752,
+          "dT_dP_origin_constrained_K_per_mW": 16.6498,
+          "published_target_K_per_mW": 17.0
+        },
+        "calc_dT_dP_ols_K_per_mW": 17.8752,
+        "abs_diff_vibronic_ols": 1e-06,
+        "indep_fvm_unfitted_hole_mean_K_per_mW": 65.638,
+        "calc_pde_unfitted_hole_mean_K_per_mW": 64.374,
+        "rel_diff_unfitted_cw_slope": 0.01926,
+        "indep_eta_deliv_for_17K_mW": 0.259,
+        "calc_eta_deliv_for_17K_mW": 0.2641,
+        "theory_eta_deliv_cw_fitted": 0.2623
+      },
+      "note": "Vibronic O'Donnell-Chen/Tongay inversion matches results/cw_77k_comparison.json identically (17.875 K/mW OLS, 16.650 K/mW origin-constrained vs ~17 K/mW published); independent FVM CW slope agrees within 2%."
+    },
+    {
+      "check_id": "5_independent_fvm_vs_calculation_cases",
+      "passed": true,
+      "details": {
+        "zero_power_indep_K": 298.0,
+        "zero_power_calc_max_err_K": 0.0,
+        "case1_graphene_10ms": {
+          "indep_T_mean_K": 397.9331,
+          "calc_T_mean_K": 398.1121,
+          "indep_T_center_K": 400.6747,
+          "calc_T_center_K": 400.8492,
+          "indep_dT_center_to_rim_K": 5.2515,
+          "calc_dT_center_to_rim_K": 5.4567,
+          "rel_diff_mean": 0.00045
+        },
+        "case2_mose2_10ms": {
+          "indep_T_mean_K": 545.1208,
+          "calc_T_mean_K": 541.8383,
+          "indep_T_center_K": 625.3773,
+          "calc_T_center_K": 621.9605,
+          "rel_diff_mean": 0.00602
+        },
+        "case3_mose2_300us": {
+          "indep_T_mean_K": 488.1617,
+          "calc_T_mean_K": 485.0101,
+          "indep_T_center_K": 568.4164,
+          "calc_T_center_K": 565.1305,
+          "indep_dT_center_to_rim_K": 153.7238,
+          "calc_dT_center_to_rim_K": 158.0626,
+          "indep_rad_cooling_K": -0.0354,
+          "rel_diff_mean": 0.00646,
+          "rel_diff_center_to_rim": 0.02822
+        },
+        "pulse_ratio_comparison": {
+          "indep_R_hole_mean": 0.7695,
+          "calc_R_hole_mean": 0.7669,
+          "indep_R_center": 0.826,
+          "calc_R_center": 0.8246,
+          "abs_diff_R_mean": 0.00257,
+          "abs_diff_R_center": 0.00143
+        },
+        "radiation_sign_issues_in_calc": []
+      },
+      "note": "Independent radial FVM agrees with src/laser_tem to <0.7% on all 3 cases and <0.006 on R(300us/10ms); checks radiative cooling sign consistency."
+    },
+    {
+      "check_id": "6_timeseries_csv_integrity_and_monotonicity",
+      "passed": true,
+      "details": {
+        "cases": {
+          "case1_graphene_10ms": {
+            "rows": 421,
+            "t_start_s": 0.0,
+            "t_peak_s": 0.01,
+            "t_end_s": 0.05,
+            "T_mean_peak_K": 398.1121,
+            "T_mean_end_cool_K": 298.0,
+            "monotonic_heating_and_cooling": true,
+            "spatial_and_envelope_ordering_ok": true,
+            "envelope_mean_ok": true,
+            "envelope_center_ok": true
+          },
+          "case2_mose2_10ms": {
+            "rows": 421,
+            "t_start_s": 0.0,
+            "t_peak_s": 0.01,
+            "t_end_s": 0.05,
+            "T_mean_peak_K": 541.8383,
+            "T_mean_end_cool_K": 298.0003,
+            "monotonic_heating_and_cooling": true,
+            "spatial_and_envelope_ordering_ok": true,
+            "envelope_mean_ok": true,
+            "envelope_center_ok": true
+          },
+          "case3_mose2_300us": {
+            "rows": 401,
+            "t_start_s": 0.0,
+            "t_peak_s": 0.0003,
+            "t_end_s": 0.0203,
+            "T_mean_peak_K": 485.0101,
+            "T_mean_end_cool_K": 298.0107,
+            "monotonic_heating_and_cooling": true,
+            "spatial_and_envelope_ordering_ok": true,
+            "envelope_mean_ok": true,
+            "envelope_center_ok": true
+          },
+          "regime_map_data": {
+            "rows": 280,
+            "ok": true
+          },
+          "experiment_design_sweep": {
+            "rows": 70,
+            "ok": true
+          }
+        },
+        "issues": []
+      },
+      "note": "Verified all 3 case CSVs start at 298.0 K, peak at t_pulse, cool monotonically, satisfy T_center >= T_mean >= T_rim and T_cw_low <= T_nom <= T_cw_high (both mean & center), plus regime_map_data.csv & experiment_design_sweep.csv integrity."
+    },
+    {
+      "check_id": "7_dimensional_and_sensitivity_invariance_audit",
+      "passed": true,
+      "details": {
+        "parameters_checked": 43,
+        "unit_and_bounds_issues": [],
+        "sensitivity_rows_checked": 17,
+        "R_mean_span_across_eta_deliv": 0.0
+      },
+      "note": "All 43 parameters pass SI dimensional & bounds checks; sensitivity sweep confirms exact algebraic invariance of R(300us/10ms) to eta_deliv (<1e-12)."
+    },
+    {
+      "check_id": "8_public_api_and_movie_map_crosscheck",
+      "passed": true,
+      "details": {
+        "optics_f_hole_abs_err": 8.326672684688674e-17,
+        "lumped_zero_power_max_err_K": 0.0,
+        "lumped_tau50_rel_err": 0.0,
+        "movie_S1_9p2mW_frames_match": true,
+        "movie_S2_9p2mW_frames_match": true,
+        "movie_S1_total_frames_match": true,
+        "movie_S2_total_frames_match": true
+      },
+      "note": "Public API checks on src/laser_tem/ (optics, lumped) agree to machine precision; movie frame-to-power map verified against decoded videos."
+    }
+  ]
+}

@@ -1,0 +1,1095 @@
+{
+  "analysis_metadata": {
+    "movies_analyzed": [
+      "S1 (nn1c00571_si_002.mp4)",
+      "S2 (nn1c00571_si_003.mp4)"
+    ],
+    "overlay_free_fft_crop_yx": [
+      [
+        90,
+        602
+      ],
+      [
+        83,
+        595
+      ]
+    ],
+    "overlay_mask_note": "Excludes top-right red-on-white power label (y<=85, x>=480) and bottom-left white scale bar + label (y>=605, x<=220).",
+    "staircase_context_warning": "Frames 76-80 (19.0-20.0 s at 4 fps playback) correspond to 5 pulses at 9.2 mW (10 ms pulse width, 0.5 Hz / 2 s real laboratory spacing) preceded by 75 prior pulses from 0.6 to 8.9 mW (Figure S5 step 16). Frame contrast is NOT calibrated thermometry, and 4 fps post-pulse playback does NOT resolve sub-ms thermal kinetics."
+  },
+  "calibrations": {
+    "S1": {
+      "nominal_scale_bar_nm": 5.0,
+      "bar_y_range_px": [
+        659,
+        663
+      ],
+      "bar_x_left_px": 15.369,
+      "bar_x_right_px": 184.325,
+      "bar_length_px": 168.955,
+      "nm_per_pixel": 0.029594,
+      "fov_nm": 20.064,
+      "video_width_px": 678,
+      "video_height_px": 678,
+      "total_frames": 231,
+      "playback_fps": 4.0,
+      "playback_duration_s": 57.75
+    },
+    "S2": {
+      "nominal_scale_bar_nm": 10.0,
+      "bar_y_range_px": [
+        661,
+        664
+      ],
+      "bar_x_left_px": 12.498,
+      "bar_x_right_px": 181.76,
+      "bar_length_px": 169.262,
+      "nm_per_pixel": 0.05908,
+      "fov_nm": 40.056,
+      "video_width_px": 678,
+      "video_height_px": 678,
+      "total_frames": 178,
+      "playback_fps": 4.0,
+      "playback_duration_s": 44.5
+    }
+  },
+  "internal_lattice_crosscheck_S2": {
+    "mose2_theoretical_d100_nm": 0.2843,
+    "measured_hexagonal_bragg_peaks_using_scalebar": [
+      {
+        "d_scalebar_nm": 0.2544,
+        "k_scalebar_nm_inv": 3.9315,
+        "angle_deg": 48.44,
+        "snr_vs_annulus_median": 6589.4
+      },
+      {
+        "d_scalebar_nm": 0.2436,
+        "k_scalebar_nm_inv": 4.1056,
+        "angle_deg": 108.86,
+        "snr_vs_annulus_median": 64.6
+      },
+      {
+        "d_scalebar_nm": 0.2484,
+        "k_scalebar_nm_inv": 4.026,
+        "angle_deg": 165.91,
+        "snr_vs_annulus_median": 56.8
+      }
+    ],
+    "mean_measured_d100_nm": 0.2488,
+    "scale_ratio_ref_over_measured": 1.1427,
+    "interpretation": "The three hexagonal {100} reflections appear ~12.5% smaller than unforeshortened d_100 = 0.2843 nm (with ~4.4% azimuthal anisotropy), consistent with specimen-height magnification calibration offset / partial projection foreshortening at 40 deg grid tilt."
+  },
+  "graphene_9p2mW_worked_example_verification": {
+    "starter_worked_example_peaks_nm": [
+      0.46,
+      1.16,
+      1.84,
+      2.61
+    ],
+    "starter_worked_example_spacings_nm": [
+      0.7,
+      0.68,
+      0.77
+    ],
+    "starter_mean_nm": 0.717,
+    "bulk_2H_WSe2_d002_nm": 0.648,
+    "independent_movie_S1_f76_slit_p0_yx": [
+      195.0,
+      560.0
+    ],
+    "independent_movie_S1_f76_slit_p1_yx": [
+      295.0,
+      495.0
+    ],
+    "independent_dark_trough_positions_nm": [
+      0.422,
+      1.063,
+      1.717,
+      2.412,
+      3.094
+    ],
+    "independent_adjacent_spacings_nm": [
+      0.641,
+      0.654,
+      0.695,
+      0.681
+    ],
+    "independent_mean_spacing_nm": 0.6678,
+    "independent_std_spacing_nm": 0.0215,
+    "roi1_local_2d_fft_002": {
+      "d_nm": 0.7324,
+      "k_nm_inv": 1.3653,
+      "angle_deg": 135.0,
+      "snr_vs_band_median": 35.5
+    },
+    "roi2_f80_coexisting_planar_100": {
+      "d_nm": 0.2476,
+      "k_nm_inv": 4.0383,
+      "angle_deg": 168.7,
+      "snr_vs_band_median": 109.4
+    },
+    "verdict": "Independently confirmed: Movie S1 at 9.2 mW exhibits prominent vertically aligned Se-rich WSe_{2+x} (002) ribbons with real-space spacing 0.666 +/- 0.023 nm (local 2D FFT 0.72-0.75 nm), consistent with the starter's ~0.7 nm example and expanded above bulk 2H-WSe2 d_002 = 0.648 nm; by pulse #80 (frame 80), planar 2H-WSe2 {100} domains already begin nucleating alongside the vertical ribbons."
+  },
+  "mose2_9p2mW_roi_analysis": {
+    "roiA_box_y0y1x0x1": [
+      30,
+      170,
+      320,
+      460
+    ],
+    "roiA_local_2d_fft_100": {
+      "d_nm": 0.254,
+      "k_nm_inv": 3.9363,
+      "angle_deg": 47.5,
+      "snr_vs_band_median": 620.0
+    },
+    "roiB_box_y0y1x0x1": [
+      240,
+      380,
+      250,
+      390
+    ],
+    "roiB_local_2d_fft_100": {
+      "d_nm": 0.2554,
+      "k_nm_inv": 3.9158,
+      "angle_deg": 98.9,
+      "snr_vs_band_median": 113.6
+    },
+    "fiducial_nanoparticles_f76_yx": [
+      [
+        415.0,
+        243.0
+      ],
+      [
+        195.0,
+        408.0
+      ],
+      [
+        258.0,
+        618.0
+      ]
+    ],
+    "verdict": "No vertically aligned ~0.7 nm (002) ribbons form on monolayer MoSe2 at 9.2 mW (ribbon area fraction 0.58% vs 7.95% on graphene, a 13.7x suppression). Instead, off-axis polycrystalline {100} power rises +40% above the 0 mW amorphous baseline at 9.2 mW (small planar 2D WSe2 nanodomains + Moire contrast), followed by an 8.5x surge in substrate-aligned hexagonal {100} Bragg power at 13.4-14.9 mW (epitaxial alignment)."
+  },
+  "milestone_staircase_summary": {
+    "S1_graphene": {
+      "0.0_mW": {
+        "n_frames": 1,
+        "frames": [
+          0
+        ],
+        "ribbon_002_area_frac_mean": 0.00018,
+        "ribbon_002_coh_weighted_mean": 0.24943,
+        "fft_100_ring_frac_mean": 0.02987,
+        "fft_100_peak_snr_mean": 44.72,
+        "fft_100_aligned_frac_mean": 0.00584,
+        "fft_100_offaxis_frac_mean": 0.02403,
+        "fft_100_epitaxial_ratio_mean": 0.243
+      },
+      "5.6_mW": {
+        "n_frames": 5,
+        "frames": [
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "ribbon_002_area_frac_mean": 0.02836,
+        "ribbon_002_coh_weighted_mean": 0.27894,
+        "fft_100_ring_frac_mean": 0.03802,
+        "fft_100_peak_snr_mean": 24.22,
+        "fft_100_aligned_frac_mean": 0.00682,
+        "fft_100_offaxis_frac_mean": 0.03119,
+        "fft_100_epitaxial_ratio_mean": 0.2195
+      },
+      "7.1_mW": {
+        "n_frames": 5,
+        "frames": [
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "ribbon_002_area_frac_mean": 0.0043,
+        "ribbon_002_coh_weighted_mean": 0.23958,
+        "fft_100_ring_frac_mean": 0.04561,
+        "fft_100_peak_snr_mean": 22.54,
+        "fft_100_aligned_frac_mean": 0.01056,
+        "fft_100_offaxis_frac_mean": 0.03506,
+        "fft_100_epitaxial_ratio_mean": 0.3017
+      },
+      "8.6_mW": {
+        "n_frames": 5,
+        "frames": [
+          66,
+          67,
+          68,
+          69,
+          70
+        ],
+        "ribbon_002_area_frac_mean": 0.06487,
+        "ribbon_002_coh_weighted_mean": 0.32736,
+        "fft_100_ring_frac_mean": 0.05683,
+        "fft_100_peak_snr_mean": 23.06,
+        "fft_100_aligned_frac_mean": 0.01463,
+        "fft_100_offaxis_frac_mean": 0.04219,
+        "fft_100_epitaxial_ratio_mean": 0.3495
+      },
+      "8.9_mW": {
+        "n_frames": 5,
+        "frames": [
+          71,
+          72,
+          73,
+          74,
+          75
+        ],
+        "ribbon_002_area_frac_mean": 0.06543,
+        "ribbon_002_coh_weighted_mean": 0.32428,
+        "fft_100_ring_frac_mean": 0.07178,
+        "fft_100_peak_snr_mean": 24.08,
+        "fft_100_aligned_frac_mean": 0.01501,
+        "fft_100_offaxis_frac_mean": 0.05678,
+        "fft_100_epitaxial_ratio_mean": 0.2665
+      },
+      "9.2_mW": {
+        "n_frames": 5,
+        "frames": [
+          76,
+          77,
+          78,
+          79,
+          80
+        ],
+        "ribbon_002_area_frac_mean": 0.07951,
+        "ribbon_002_coh_weighted_mean": 0.35126,
+        "fft_100_ring_frac_mean": 0.0811,
+        "fft_100_peak_snr_mean": 25.88,
+        "fft_100_aligned_frac_mean": 0.01588,
+        "fft_100_offaxis_frac_mean": 0.06522,
+        "fft_100_epitaxial_ratio_mean": 0.247
+      },
+      "9.6_mW": {
+        "n_frames": 5,
+        "frames": [
+          81,
+          82,
+          83,
+          84,
+          85
+        ],
+        "ribbon_002_area_frac_mean": 0.04968,
+        "ribbon_002_coh_weighted_mean": 0.28311,
+        "fft_100_ring_frac_mean": 0.1115,
+        "fft_100_peak_snr_mean": 36.08,
+        "fft_100_aligned_frac_mean": 0.02686,
+        "fft_100_offaxis_frac_mean": 0.08464,
+        "fft_100_epitaxial_ratio_mean": 0.3195
+      },
+      "10.0_mW": {
+        "n_frames": 5,
+        "frames": [
+          86,
+          87,
+          88,
+          89,
+          90
+        ],
+        "ribbon_002_area_frac_mean": 0.1144,
+        "ribbon_002_coh_weighted_mean": 0.3679,
+        "fft_100_ring_frac_mean": 0.07712,
+        "fft_100_peak_snr_mean": 30.3,
+        "fft_100_aligned_frac_mean": 0.02014,
+        "fft_100_offaxis_frac_mean": 0.05697,
+        "fft_100_epitaxial_ratio_mean": 0.3462
+      },
+      "11.5_mW": {
+        "n_frames": 5,
+        "frames": [
+          106,
+          107,
+          108,
+          109,
+          110
+        ],
+        "ribbon_002_area_frac_mean": 0.04495,
+        "ribbon_002_coh_weighted_mean": 0.30723,
+        "fft_100_ring_frac_mean": 0.14517,
+        "fft_100_peak_snr_mean": 99.92,
+        "fft_100_aligned_frac_mean": 0.03206,
+        "fft_100_offaxis_frac_mean": 0.11311,
+        "fft_100_epitaxial_ratio_mean": 0.2789
+      },
+      "13.4_mW": {
+        "n_frames": 5,
+        "frames": [
+          131,
+          132,
+          133,
+          134,
+          135
+        ],
+        "ribbon_002_area_frac_mean": 0.00582,
+        "ribbon_002_coh_weighted_mean": 0.23857,
+        "fft_100_ring_frac_mean": 0.12615,
+        "fft_100_peak_snr_mean": 80.43,
+        "fft_100_aligned_frac_mean": 0.03426,
+        "fft_100_offaxis_frac_mean": 0.09189,
+        "fft_100_epitaxial_ratio_mean": 0.3744
+      },
+      "14.9_mW": {
+        "n_frames": 5,
+        "frames": [
+          151,
+          152,
+          153,
+          154,
+          155
+        ],
+        "ribbon_002_area_frac_mean": 0.0,
+        "ribbon_002_coh_weighted_mean": 0.22459,
+        "fft_100_ring_frac_mean": 0.13786,
+        "fft_100_peak_snr_mean": 124.79,
+        "fft_100_aligned_frac_mean": 0.03528,
+        "fft_100_offaxis_frac_mean": 0.10258,
+        "fft_100_epitaxial_ratio_mean": 0.3368
+      },
+      "16.7_mW": {
+        "n_frames": 5,
+        "frames": [
+          176,
+          177,
+          178,
+          179,
+          180
+        ],
+        "ribbon_002_area_frac_mean": 0.01156,
+        "ribbon_002_coh_weighted_mean": 0.2355,
+        "fft_100_ring_frac_mean": 0.17932,
+        "fft_100_peak_snr_mean": 206.74,
+        "fft_100_aligned_frac_mean": 0.04233,
+        "fft_100_offaxis_frac_mean": 0.13699,
+        "fft_100_epitaxial_ratio_mean": 0.3051
+      },
+      "20.0_mW": {
+        "n_frames": 5,
+        "frames": [
+          221,
+          222,
+          223,
+          224,
+          225
+        ],
+        "ribbon_002_area_frac_mean": 0.01503,
+        "ribbon_002_coh_weighted_mean": 0.2652,
+        "fft_100_ring_frac_mean": 0.06059,
+        "fft_100_peak_snr_mean": 63.14,
+        "fft_100_aligned_frac_mean": 0.00787,
+        "fft_100_offaxis_frac_mean": 0.05271,
+        "fft_100_epitaxial_ratio_mean": 0.1523
+      }
+    },
+    "S2_MoSe2": {
+      "0.0_mW": {
+        "n_frames": 1,
+        "frames": [
+          0
+        ],
+        "ribbon_002_area_frac_mean": 0.01439,
+        "ribbon_002_coh_weighted_mean": 0.25332,
+        "fft_100_ring_frac_mean": 0.0902,
+        "fft_100_peak_snr_mean": 640.88,
+        "fft_100_aligned_frac_mean": 0.03138,
+        "fft_100_offaxis_frac_mean": 0.05882,
+        "fft_100_epitaxial_ratio_mean": 0.5335
+      },
+      "5.4_mW": {
+        "n_frames": 5,
+        "frames": [
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "ribbon_002_area_frac_mean": 0.0065,
+        "ribbon_002_coh_weighted_mean": 0.24411,
+        "fft_100_ring_frac_mean": 0.08041,
+        "fft_100_peak_snr_mean": 548.22,
+        "fft_100_aligned_frac_mean": 0.02795,
+        "fft_100_offaxis_frac_mean": 0.05246,
+        "fft_100_epitaxial_ratio_mean": 0.535
+      },
+      "7.1_mW": {
+        "n_frames": 5,
+        "frames": [
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "ribbon_002_area_frac_mean": 0.01439,
+        "ribbon_002_coh_weighted_mean": 0.26243,
+        "fft_100_ring_frac_mean": 0.10492,
+        "fft_100_peak_snr_mean": 383.25,
+        "fft_100_aligned_frac_mean": 0.03978,
+        "fft_100_offaxis_frac_mean": 0.06513,
+        "fft_100_epitaxial_ratio_mean": 0.6107
+      },
+      "8.6_mW": {
+        "n_frames": 5,
+        "frames": [
+          66,
+          67,
+          68,
+          69,
+          70
+        ],
+        "ribbon_002_area_frac_mean": 0.01028,
+        "ribbon_002_coh_weighted_mean": 0.2519,
+        "fft_100_ring_frac_mean": 0.15096,
+        "fft_100_peak_snr_mean": 723.74,
+        "fft_100_aligned_frac_mean": 0.0668,
+        "fft_100_offaxis_frac_mean": 0.08416,
+        "fft_100_epitaxial_ratio_mean": 0.7923
+      },
+      "8.9_mW": {
+        "n_frames": 5,
+        "frames": [
+          71,
+          72,
+          73,
+          74,
+          75
+        ],
+        "ribbon_002_area_frac_mean": 0.00618,
+        "ribbon_002_coh_weighted_mean": 0.2434,
+        "fft_100_ring_frac_mean": 0.14533,
+        "fft_100_peak_snr_mean": 668.38,
+        "fft_100_aligned_frac_mean": 0.06245,
+        "fft_100_offaxis_frac_mean": 0.08288,
+        "fft_100_epitaxial_ratio_mean": 0.7533
+      },
+      "9.2_mW": {
+        "n_frames": 5,
+        "frames": [
+          76,
+          77,
+          78,
+          79,
+          80
+        ],
+        "ribbon_002_area_frac_mean": 0.00575,
+        "ribbon_002_coh_weighted_mean": 0.23769,
+        "fft_100_ring_frac_mean": 0.14376,
+        "fft_100_peak_snr_mean": 452.49,
+        "fft_100_aligned_frac_mean": 0.06148,
+        "fft_100_offaxis_frac_mean": 0.08227,
+        "fft_100_epitaxial_ratio_mean": 0.7468
+      },
+      "9.6_mW": {
+        "n_frames": 5,
+        "frames": [
+          81,
+          82,
+          83,
+          84,
+          85
+        ],
+        "ribbon_002_area_frac_mean": 0.0055,
+        "ribbon_002_coh_weighted_mean": 0.23674,
+        "fft_100_ring_frac_mean": 0.14955,
+        "fft_100_peak_snr_mean": 398.58,
+        "fft_100_aligned_frac_mean": 0.06583,
+        "fft_100_offaxis_frac_mean": 0.08371,
+        "fft_100_epitaxial_ratio_mean": 0.7869
+      },
+      "10.0_mW": {
+        "n_frames": 5,
+        "frames": [
+          86,
+          87,
+          88,
+          89,
+          90
+        ],
+        "ribbon_002_area_frac_mean": 0.00919,
+        "ribbon_002_coh_weighted_mean": 0.24715,
+        "fft_100_ring_frac_mean": 0.1691,
+        "fft_100_peak_snr_mean": 735.35,
+        "fft_100_aligned_frac_mean": 0.0829,
+        "fft_100_offaxis_frac_mean": 0.0862,
+        "fft_100_epitaxial_ratio_mean": 0.9595
+      },
+      "11.5_mW": {
+        "n_frames": 5,
+        "frames": [
+          106,
+          107,
+          108,
+          109,
+          110
+        ],
+        "ribbon_002_area_frac_mean": 0.00798,
+        "ribbon_002_coh_weighted_mean": 0.24355,
+        "fft_100_ring_frac_mean": 0.18963,
+        "fft_100_peak_snr_mean": 1319.87,
+        "fft_100_aligned_frac_mean": 0.10361,
+        "fft_100_offaxis_frac_mean": 0.08602,
+        "fft_100_epitaxial_ratio_mean": 1.2062
+      },
+      "13.4_mW": {
+        "n_frames": 5,
+        "frames": [
+          131,
+          132,
+          133,
+          134,
+          135
+        ],
+        "ribbon_002_area_frac_mean": 0.01012,
+        "ribbon_002_coh_weighted_mean": 0.2518,
+        "fft_100_ring_frac_mean": 0.32013,
+        "fft_100_peak_snr_mean": 5473.78,
+        "fft_100_aligned_frac_mean": 0.22647,
+        "fft_100_offaxis_frac_mean": 0.09366,
+        "fft_100_epitaxial_ratio_mean": 2.4173
+      },
+      "14.9_mW": {
+        "n_frames": 5,
+        "frames": [
+          151,
+          152,
+          153,
+          154,
+          155
+        ],
+        "ribbon_002_area_frac_mean": 0.01231,
+        "ribbon_002_coh_weighted_mean": 0.25849,
+        "fft_100_ring_frac_mean": 0.3262,
+        "fft_100_peak_snr_mean": 6307.18,
+        "fft_100_aligned_frac_mean": 0.26702,
+        "fft_100_offaxis_frac_mean": 0.05918,
+        "fft_100_epitaxial_ratio_mean": 4.525
+      },
+      "16.7_mW": {
+        "n_frames": 2,
+        "frames": [
+          176,
+          177
+        ],
+        "ribbon_002_area_frac_mean": 0.02749,
+        "ribbon_002_coh_weighted_mean": 0.30096,
+        "fft_100_ring_frac_mean": 0.13356,
+        "fft_100_peak_snr_mean": 1055.8,
+        "fft_100_aligned_frac_mean": 0.06988,
+        "fft_100_offaxis_frac_mean": 0.06369,
+        "fft_100_epitaxial_ratio_mean": 1.1049
+      }
+    }
+  },
+  "pulse_by_pulse_9p2mW_window": {
+    "S1": [
+      {
+        "frame": 71,
+        "power_mW": 8.9,
+        "playback_time_s": 17.75,
+        "shift_vs_f76_dy_px": 1.537,
+        "shift_vs_f76_dx_px": -1.086,
+        "shift_vs_f76_dr_nm": 0.0557,
+        "reg_snr_vs_f76": 11.19,
+        "step_dy_px": 0.0,
+        "step_dx_px": 0.0,
+        "step_dr_nm": 0.0,
+        "reg_snr_step": 0.0,
+        "registered_1_minus_ncc_step": 0.0,
+        "registered_rms_norm_diff_step": 0.0
+      },
+      {
+        "frame": 72,
+        "power_mW": 8.9,
+        "playback_time_s": 18.0,
+        "shift_vs_f76_dy_px": 2.078,
+        "shift_vs_f76_dx_px": -0.973,
+        "shift_vs_f76_dr_nm": 0.0679,
+        "reg_snr_vs_f76": 12.5,
+        "step_dy_px": 0.395,
+        "step_dx_px": -0.009,
+        "step_dr_nm": 0.0117,
+        "reg_snr_step": 17.15,
+        "registered_1_minus_ncc_step": 0.3082,
+        "registered_rms_norm_diff_step": 0.7852
+      },
+      {
+        "frame": 73,
+        "power_mW": 8.9,
+        "playback_time_s": 18.25,
+        "shift_vs_f76_dy_px": 3.265,
+        "shift_vs_f76_dx_px": -0.464,
+        "shift_vs_f76_dr_nm": 0.0976,
+        "reg_snr_vs_f76": 13.85,
+        "step_dy_px": 1.114,
+        "step_dx_px": 0.318,
+        "step_dr_nm": 0.0343,
+        "reg_snr_step": 16.92,
+        "registered_1_minus_ncc_step": 0.2951,
+        "registered_rms_norm_diff_step": 0.7682
+      },
+      {
+        "frame": 74,
+        "power_mW": 8.9,
+        "playback_time_s": 18.5,
+        "shift_vs_f76_dy_px": 1.859,
+        "shift_vs_f76_dx_px": -0.133,
+        "shift_vs_f76_dr_nm": 0.0552,
+        "reg_snr_vs_f76": 15.92,
+        "step_dy_px": -1.323,
+        "step_dx_px": 0.12,
+        "step_dr_nm": 0.0393,
+        "reg_snr_step": 17.06,
+        "registered_1_minus_ncc_step": 0.2945,
+        "registered_rms_norm_diff_step": 0.7675
+      },
+      {
+        "frame": 75,
+        "power_mW": 8.9,
+        "playback_time_s": 18.75,
+        "shift_vs_f76_dy_px": 1.583,
+        "shift_vs_f76_dx_px": -0.839,
+        "shift_vs_f76_dr_nm": 0.053,
+        "reg_snr_vs_f76": 17.35,
+        "step_dy_px": -0.232,
+        "step_dx_px": -0.601,
+        "step_dr_nm": 0.0191,
+        "reg_snr_step": 17.43,
+        "registered_1_minus_ncc_step": 0.2922,
+        "registered_rms_norm_diff_step": 0.7645
+      },
+      {
+        "frame": 76,
+        "power_mW": 9.2,
+        "playback_time_s": 19.0,
+        "shift_vs_f76_dy_px": 0.0,
+        "shift_vs_f76_dx_px": 0.0,
+        "shift_vs_f76_dr_nm": 0.0,
+        "reg_snr_vs_f76": 20.79,
+        "step_dy_px": -1.583,
+        "step_dx_px": 0.839,
+        "step_dr_nm": 0.053,
+        "reg_snr_step": 17.35,
+        "registered_1_minus_ncc_step": 0.3092,
+        "registered_rms_norm_diff_step": 0.7864
+      },
+      {
+        "frame": 77,
+        "power_mW": 9.2,
+        "playback_time_s": 19.25,
+        "shift_vs_f76_dy_px": -2.895,
+        "shift_vs_f76_dx_px": 3.032,
+        "shift_vs_f76_dr_nm": 0.1241,
+        "reg_snr_vs_f76": 18.11,
+        "step_dy_px": -2.895,
+        "step_dx_px": 3.032,
+        "step_dr_nm": 0.1241,
+        "reg_snr_step": 18.11,
+        "registered_1_minus_ncc_step": 0.3373,
+        "registered_rms_norm_diff_step": 0.8213
+      },
+      {
+        "frame": 78,
+        "power_mW": 9.2,
+        "playback_time_s": 19.5,
+        "shift_vs_f76_dy_px": -3.429,
+        "shift_vs_f76_dx_px": 2.021,
+        "shift_vs_f76_dr_nm": 0.1178,
+        "reg_snr_vs_f76": 17.0,
+        "step_dy_px": -0.403,
+        "step_dx_px": -0.991,
+        "step_dr_nm": 0.0317,
+        "reg_snr_step": 18.54,
+        "registered_1_minus_ncc_step": 0.3231,
+        "registered_rms_norm_diff_step": 0.8039
+      },
+      {
+        "frame": 79,
+        "power_mW": 9.2,
+        "playback_time_s": 19.75,
+        "shift_vs_f76_dy_px": -7.092,
+        "shift_vs_f76_dx_px": 3.727,
+        "shift_vs_f76_dr_nm": 0.2371,
+        "reg_snr_vs_f76": 15.12,
+        "step_dy_px": -3.523,
+        "step_dx_px": 1.883,
+        "step_dr_nm": 0.1182,
+        "reg_snr_step": 17.3,
+        "registered_1_minus_ncc_step": 0.3396,
+        "registered_rms_norm_diff_step": 0.8241
+      },
+      {
+        "frame": 80,
+        "power_mW": 9.2,
+        "playback_time_s": 20.0,
+        "shift_vs_f76_dy_px": -22.23,
+        "shift_vs_f76_dx_px": 8.766,
+        "shift_vs_f76_dr_nm": 0.7072,
+        "reg_snr_vs_f76": 8.27,
+        "step_dy_px": -17.415,
+        "step_dx_px": 5.502,
+        "step_dr_nm": 0.5405,
+        "reg_snr_step": 9.14,
+        "registered_1_minus_ncc_step": 0.8023,
+        "registered_rms_norm_diff_step": 1.2667
+      },
+      {
+        "frame": 81,
+        "power_mW": 9.6,
+        "playback_time_s": 20.25,
+        "shift_vs_f76_dy_px": -31.988,
+        "shift_vs_f76_dx_px": 4.347,
+        "shift_vs_f76_dr_nm": 0.9554,
+        "reg_snr_vs_f76": 7.47,
+        "step_dy_px": -8.521,
+        "step_dx_px": -5.112,
+        "step_dr_nm": 0.2941,
+        "reg_snr_step": 16.64,
+        "registered_1_minus_ncc_step": 0.5426,
+        "registered_rms_norm_diff_step": 1.0417
+      },
+      {
+        "frame": 82,
+        "power_mW": 9.6,
+        "playback_time_s": 20.5,
+        "shift_vs_f76_dy_px": -29.189,
+        "shift_vs_f76_dx_px": 5.065,
+        "shift_vs_f76_dr_nm": 0.8767,
+        "reg_snr_vs_f76": 6.16,
+        "step_dy_px": 0.758,
+        "step_dx_px": 0.568,
+        "step_dr_nm": 0.028,
+        "reg_snr_step": 19.64,
+        "registered_1_minus_ncc_step": 0.4161,
+        "registered_rms_norm_diff_step": 0.9123
+      },
+      {
+        "frame": 83,
+        "power_mW": 9.6,
+        "playback_time_s": 20.75,
+        "shift_vs_f76_dy_px": -28.486,
+        "shift_vs_f76_dx_px": 8.692,
+        "shift_vs_f76_dr_nm": 0.8814,
+        "reg_snr_vs_f76": 5.01,
+        "step_dy_px": -0.509,
+        "step_dx_px": 0.99,
+        "step_dr_nm": 0.033,
+        "reg_snr_step": 20.53,
+        "registered_1_minus_ncc_step": 0.3371,
+        "registered_rms_norm_diff_step": 0.8211
+      },
+      {
+        "frame": 84,
+        "power_mW": 9.6,
+        "playback_time_s": 21.0,
+        "shift_vs_f76_dy_px": -29.453,
+        "shift_vs_f76_dx_px": 6.448,
+        "shift_vs_f76_dr_nm": 0.8923,
+        "reg_snr_vs_f76": 5.24,
+        "step_dy_px": 0.086,
+        "step_dx_px": -0.768,
+        "step_dr_nm": 0.0229,
+        "reg_snr_step": 21.35,
+        "registered_1_minus_ncc_step": 0.375,
+        "registered_rms_norm_diff_step": 0.8661
+      },
+      {
+        "frame": 85,
+        "power_mW": 9.6,
+        "playback_time_s": 21.25,
+        "shift_vs_f76_dy_px": -26.121,
+        "shift_vs_f76_dx_px": 2.495,
+        "shift_vs_f76_dr_nm": 0.7765,
+        "reg_snr_vs_f76": 4.27,
+        "step_dy_px": 0.005,
+        "step_dx_px": -0.277,
+        "step_dr_nm": 0.0082,
+        "reg_snr_step": 21.25,
+        "registered_1_minus_ncc_step": 0.3266,
+        "registered_rms_norm_diff_step": 0.8083
+      }
+    ],
+    "S2": [
+      {
+        "frame": 71,
+        "power_mW": 8.9,
+        "playback_time_s": 17.75,
+        "shift_vs_f76_dy_px": 0.273,
+        "shift_vs_f76_dx_px": -0.097,
+        "shift_vs_f76_dr_nm": 0.0171,
+        "reg_snr_vs_f76": 23.83,
+        "step_dy_px": 0.0,
+        "step_dx_px": 0.0,
+        "step_dr_nm": 0.0,
+        "reg_snr_step": 0.0,
+        "registered_1_minus_ncc_step": 0.0,
+        "registered_rms_norm_diff_step": 0.0,
+        "fiducial_dy_px": 1.583,
+        "fiducial_dx_px": -0.261,
+        "ncc_vs_fiducial_err_px": 1.321
+      },
+      {
+        "frame": 72,
+        "power_mW": 8.9,
+        "playback_time_s": 18.0,
+        "shift_vs_f76_dy_px": 0.256,
+        "shift_vs_f76_dx_px": -0.162,
+        "shift_vs_f76_dr_nm": 0.0179,
+        "reg_snr_vs_f76": 24.65,
+        "step_dy_px": -0.015,
+        "step_dx_px": -0.001,
+        "step_dr_nm": 0.0009,
+        "reg_snr_step": 28.04,
+        "registered_1_minus_ncc_step": 0.4342,
+        "registered_rms_norm_diff_step": 0.9318,
+        "fiducial_dy_px": 0.573,
+        "fiducial_dx_px": -1.017,
+        "ncc_vs_fiducial_err_px": 0.912
+      },
+      {
+        "frame": 73,
+        "power_mW": 8.9,
+        "playback_time_s": 18.25,
+        "shift_vs_f76_dy_px": 0.496,
+        "shift_vs_f76_dx_px": -0.059,
+        "shift_vs_f76_dr_nm": 0.0295,
+        "reg_snr_vs_f76": 25.56,
+        "step_dy_px": 0.249,
+        "step_dx_px": 0.001,
+        "step_dr_nm": 0.0147,
+        "reg_snr_step": 26.95,
+        "registered_1_minus_ncc_step": 0.4495,
+        "registered_rms_norm_diff_step": 0.9481,
+        "fiducial_dy_px": 0.841,
+        "fiducial_dx_px": 0.05,
+        "ncc_vs_fiducial_err_px": 0.362
+      },
+      {
+        "frame": 74,
+        "power_mW": 8.9,
+        "playback_time_s": 18.5,
+        "shift_vs_f76_dy_px": 0.24,
+        "shift_vs_f76_dx_px": -0.016,
+        "shift_vs_f76_dr_nm": 0.0142,
+        "reg_snr_vs_f76": 26.93,
+        "step_dy_px": -0.206,
+        "step_dx_px": 0.023,
+        "step_dr_nm": 0.0122,
+        "reg_snr_step": 27.68,
+        "registered_1_minus_ncc_step": 0.4394,
+        "registered_rms_norm_diff_step": 0.9375,
+        "fiducial_dy_px": 0.009,
+        "fiducial_dx_px": 0.329,
+        "ncc_vs_fiducial_err_px": 0.416
+      },
+      {
+        "frame": 75,
+        "power_mW": 8.9,
+        "playback_time_s": 18.75,
+        "shift_vs_f76_dy_px": 0.057,
+        "shift_vs_f76_dx_px": 0.251,
+        "shift_vs_f76_dr_nm": 0.0152,
+        "reg_snr_vs_f76": 27.53,
+        "step_dy_px": -0.136,
+        "step_dx_px": 0.265,
+        "step_dr_nm": 0.0176,
+        "reg_snr_step": 27.54,
+        "registered_1_minus_ncc_step": 0.4257,
+        "registered_rms_norm_diff_step": 0.9227,
+        "fiducial_dy_px": 0.255,
+        "fiducial_dx_px": 1.44,
+        "ncc_vs_fiducial_err_px": 1.205
+      },
+      {
+        "frame": 76,
+        "power_mW": 9.2,
+        "playback_time_s": 19.0,
+        "shift_vs_f76_dy_px": 0.0,
+        "shift_vs_f76_dx_px": 0.0,
+        "shift_vs_f76_dr_nm": 0.0,
+        "reg_snr_vs_f76": 31.32,
+        "step_dy_px": -0.057,
+        "step_dx_px": -0.251,
+        "step_dr_nm": 0.0152,
+        "reg_snr_step": 27.53,
+        "registered_1_minus_ncc_step": 0.4103,
+        "registered_rms_norm_diff_step": 0.9058,
+        "fiducial_dy_px": 0.0,
+        "fiducial_dx_px": 0.0,
+        "ncc_vs_fiducial_err_px": 0.0
+      },
+      {
+        "frame": 77,
+        "power_mW": 9.2,
+        "playback_time_s": 19.25,
+        "shift_vs_f76_dy_px": 0.56,
+        "shift_vs_f76_dx_px": -0.186,
+        "shift_vs_f76_dr_nm": 0.0348,
+        "reg_snr_vs_f76": 26.07,
+        "step_dy_px": 0.56,
+        "step_dx_px": -0.186,
+        "step_dr_nm": 0.0348,
+        "reg_snr_step": 26.07,
+        "registered_1_minus_ncc_step": 0.4674,
+        "registered_rms_norm_diff_step": 0.9669,
+        "fiducial_dy_px": 0.747,
+        "fiducial_dx_px": 0.428,
+        "ncc_vs_fiducial_err_px": 0.642
+      },
+      {
+        "frame": 78,
+        "power_mW": 9.2,
+        "playback_time_s": 19.5,
+        "shift_vs_f76_dy_px": 0.254,
+        "shift_vs_f76_dx_px": 0.046,
+        "shift_vs_f76_dr_nm": 0.0153,
+        "reg_snr_vs_f76": 24.3,
+        "step_dy_px": -0.194,
+        "step_dx_px": 0.177,
+        "step_dr_nm": 0.0155,
+        "reg_snr_step": 26.06,
+        "registered_1_minus_ncc_step": 0.485,
+        "registered_rms_norm_diff_step": 0.9849,
+        "fiducial_dy_px": 0.274,
+        "fiducial_dx_px": 1.437,
+        "ncc_vs_fiducial_err_px": 1.39
+      },
+      {
+        "frame": 79,
+        "power_mW": 9.2,
+        "playback_time_s": 19.75,
+        "shift_vs_f76_dy_px": -0.236,
+        "shift_vs_f76_dx_px": 0.11,
+        "shift_vs_f76_dr_nm": 0.0154,
+        "reg_snr_vs_f76": 23.29,
+        "step_dy_px": -0.474,
+        "step_dx_px": 0.005,
+        "step_dr_nm": 0.028,
+        "reg_snr_step": 26.99,
+        "registered_1_minus_ncc_step": 0.4536,
+        "registered_rms_norm_diff_step": 0.9525,
+        "fiducial_dy_px": -0.129,
+        "fiducial_dx_px": 1.014,
+        "ncc_vs_fiducial_err_px": 0.911
+      },
+      {
+        "frame": 80,
+        "power_mW": 9.2,
+        "playback_time_s": 20.0,
+        "shift_vs_f76_dy_px": 2.166,
+        "shift_vs_f76_dx_px": 0.345,
+        "shift_vs_f76_dr_nm": 0.1296,
+        "reg_snr_vs_f76": 21.3,
+        "step_dy_px": 2.431,
+        "step_dx_px": 0.285,
+        "step_dr_nm": 0.1446,
+        "reg_snr_step": 26.35,
+        "registered_1_minus_ncc_step": 0.527,
+        "registered_rms_norm_diff_step": 1.0266,
+        "fiducial_dy_px": 3.003,
+        "fiducial_dx_px": 0.249,
+        "ncc_vs_fiducial_err_px": 0.842
+      },
+      {
+        "frame": 81,
+        "power_mW": 9.6,
+        "playback_time_s": 20.25,
+        "shift_vs_f76_dy_px": 1.712,
+        "shift_vs_f76_dx_px": 1.031,
+        "shift_vs_f76_dr_nm": 0.1181,
+        "reg_snr_vs_f76": 20.2,
+        "step_dy_px": -0.325,
+        "step_dx_px": 0.609,
+        "step_dr_nm": 0.0408,
+        "reg_snr_step": 24.63,
+        "registered_1_minus_ncc_step": 0.5494,
+        "registered_rms_norm_diff_step": 1.0482,
+        "fiducial_dy_px": 2.21,
+        "fiducial_dx_px": 0.959,
+        "ncc_vs_fiducial_err_px": 0.504
+      },
+      {
+        "frame": 82,
+        "power_mW": 9.6,
+        "playback_time_s": 20.5,
+        "shift_vs_f76_dy_px": 1.659,
+        "shift_vs_f76_dx_px": 0.808,
+        "shift_vs_f76_dr_nm": 0.109,
+        "reg_snr_vs_f76": 19.45,
+        "step_dy_px": -0.11,
+        "step_dx_px": 0.008,
+        "step_dr_nm": 0.0065,
+        "reg_snr_step": 27.38,
+        "registered_1_minus_ncc_step": 0.5273,
+        "registered_rms_norm_diff_step": 1.0269,
+        "fiducial_dy_px": 2.283,
+        "fiducial_dx_px": 1.28,
+        "ncc_vs_fiducial_err_px": 0.783
+      },
+      {
+        "frame": 83,
+        "power_mW": 9.6,
+        "playback_time_s": 20.75,
+        "shift_vs_f76_dy_px": 2.109,
+        "shift_vs_f76_dx_px": 0.682,
+        "shift_vs_f76_dr_nm": 0.1309,
+        "reg_snr_vs_f76": 18.08,
+        "step_dy_px": 0.345,
+        "step_dx_px": -0.243,
+        "step_dr_nm": 0.0249,
+        "reg_snr_step": 26.94,
+        "registered_1_minus_ncc_step": 0.4757,
+        "registered_rms_norm_diff_step": 0.9754,
+        "fiducial_dy_px": 2.012,
+        "fiducial_dx_px": 1.503,
+        "ncc_vs_fiducial_err_px": 0.827
+      },
+      {
+        "frame": 84,
+        "power_mW": 9.6,
+        "playback_time_s": 21.0,
+        "shift_vs_f76_dy_px": 2.252,
+        "shift_vs_f76_dx_px": 0.264,
+        "shift_vs_f76_dr_nm": 0.134,
+        "reg_snr_vs_f76": 18.22,
+        "step_dy_px": -0.028,
+        "step_dx_px": -0.228,
+        "step_dr_nm": 0.0136,
+        "reg_snr_step": 26.84,
+        "registered_1_minus_ncc_step": 0.4751,
+        "registered_rms_norm_diff_step": 0.9748,
+        "fiducial_dy_px": 2.052,
+        "fiducial_dx_px": 0.417,
+        "ncc_vs_fiducial_err_px": 0.252
+      },
+      {
+        "frame": 85,
+        "power_mW": 9.6,
+        "playback_time_s": 21.25,
+        "shift_vs_f76_dy_px": 2.351,
+        "shift_vs_f76_dx_px": 0.475,
+        "shift_vs_f76_dr_nm": 0.1417,
+        "reg_snr_vs_f76": 17.41,
+        "step_dy_px": 0.16,
+        "step_dx_px": 0.307,
+        "step_dr_nm": 0.0205,
+        "reg_snr_step": 26.76,
+        "registered_1_minus_ncc_step": 0.4695,
+        "registered_rms_norm_diff_step": 0.969,
+        "fiducial_dy_px": 1.625,
+        "fiducial_dx_px": 0.399,
+        "ncc_vs_fiducial_err_px": 0.73
+      }
+    ]
+  }
+}

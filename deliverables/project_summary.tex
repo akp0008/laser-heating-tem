@@ -1,0 +1,129 @@
+\documentclass[8pt,twocolumn,letterpaper]{extarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[top=0.40in,bottom=0.40in,left=0.44in,right=0.44in,columnsep=0.18in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\graphicspath{{../}{./}}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{075C57}
+\definecolor{ink}{HTML}{192A32}
+\definecolor{muted}{HTML}{415865}
+\definecolor{tint}{HTML}{EDF6F4}
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-5pt \@plus -1pt \@minus -0.5pt}%
+  {2pt \@plus 0.5pt}%
+  {\normalfont\normalsize\bfseries\color{accent}}}
+\makeatother
+
+\newcommand{\colfig}[3]{%
+  \par\vspace{3pt}\noindent
+  \begin{minipage}{\columnwidth}
+    \centering
+    \includegraphics[width=#1\linewidth]{#2}\\[1.5pt]
+    {\scriptsize\textbf{\color{accent}#3}\par}
+  \end{minipage}\par\vspace{3pt}%
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\leftmargini}{1.1em}
+
+\pagestyle{empty}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE 1: FULL-WIDTH HEADER + FIG 1, FOLLOWED BY BALANCED 2-COLUMN THEORY & CHECKS
+% ==============================================================================
+\twocolumn[{%
+\begin{center}
+  {\scriptsize\bfseries\color{accent} MICROSCOPY HACKATHON 3 $\cdot$ CHALLENGE 2.9 (PHYSICS DISCOVERY $\cdot$ WAVIKS VESTA)}\\[1pt]
+  {\large\bfseries\color{ink} Multi-Scale Photothermal Transport and Pulse-Width Regime Analysis for In Situ Laser Crystallization of $\text{WSe}_x$ in a TEM}\\[1.5pt]
+  {\footnotesize \textbf{Ayush Kumar Pandey} \quad $\cdot$ \quad Department of Physics, Indian Institute of Technology Roorkee, Roorkee 247667, India}\\[2.5pt]
+  \colorbox{tint}{\parbox{0.984\textwidth}{\footnotesize
+  \textbf{\color{accent}Core Verdict:} Shortening $785\,\mathrm{nm}$, $9.2\,\mathrm{mW}$ TEM laser pulses by $33.3\times$ ($10\,\mathrm{ms}\to 300\,\mu\mathrm{s}$) on $\mathrm{a\text{-}WSe}_x/1\mathrm{L}\;\mathrm{MoSe_2}$ reduces delivered pulse energy by $33.3\times$, yet lowers peak temperature rise $\Delta T$ by \textbf{only $17.5\%$ at the hole center ($23.3\%$ hole-mean; paired ratio $R_{\mathrm{mean}}=0.767\in[0.643,0.941]$, $R_{\mathrm{center}}=0.825\in[0.689,0.963]$)}. Why? The $2.5\,\mu\mathrm{m}$ suspended aperture equilibrates in $\tau_{\mathrm{hole}}=43.1\,\mathrm{ns}$, whereas logarithmic 2D radial spreading across the $200\,\mathrm{nm}$ porous $\mathrm{SiN_x}$ support spans $\tau_{\mathrm{spot}}=0.76\,\mu\mathrm{s}$ to $\tau_{\mathrm{window}}=3.40\,\mathrm{ms}$. Testing $300\,\mu\mathrm{s}$ at $9.2\,\mathrm{mW}$ \textbf{is worthwhile} to decouple peak temperature from $33.3\times$ shorter $\mathrm{Se}$-loss dwell time ($256\times$ lower $1.0\,\mathrm{eV}$ Arrhenius dose), without erasing the $158\,\mathrm{K}$ center-to-rim radial gradient.}}\\[3pt]
+  \includegraphics[width=0.985\textwidth,height=1.82in,keepaspectratio]{figures/model/fig1_heating_cooling_cases.pdf}\\[1pt]
+  \parbox{0.985\textwidth}{\scriptsize\textbf{\color{accent}Figure 1.} \textbf{(a)} Full $20\,\mathrm{ms}$ heating \& cooling trajectories ($T_0=298.0\,\mathrm{K}$, $P_{\mathrm{nom}}=9.2\,\mathrm{mW}$) and CW-consistent envelopes for Cases 1--3 + zero-power baseline. \textbf{(b)} Multi-scale logarithmic separation between $\tau_{\mathrm{hole}}\approx 43\,\mathrm{ns}$ hole saturation and $\tau_{\mathrm{win}}\approx 3.4\,\mathrm{ms}$ $\mathrm{SiN_x}$ spreading. \textbf{(c)} End-of-pulse physical envelopes vs.\ scale-invariant paired ratio $R_{\mathrm{mean}}=0.767$.}
+\end{center}
+\vspace{3pt}
+}]
+
+\section{Optical Geometry, Thin-Film Coherence \& Theory}
+We model pulsed $785\,\mathrm{nm}$ laser heating of 40-shot PLD amorphous $\mathrm{WSe}_x$ ($\mathrm{Se/W}=4.2\to 2.0$, $t_{\mathrm{WSe}_x}=0.85\,\mathrm{nm}$) on monolayer CVD graphene ($t_{\mathrm{Gr}}=0.335\,\mathrm{nm}$) and monolayer CVD $\mathrm{MoSe_2}$ ($t_{\mathrm{MoSe2}}=0.646\,\mathrm{nm}$, $\sim 30\,\mu\mathrm{m}$ domain) over $2.5\,\mu\mathrm{m}$ circular apertures ($r_h=1.25\,\mu\mathrm{m}$, pitch $p=4.5\,\mu\mathrm{m}$, porosity $\phi=\pi r_h^2/p^2=0.2424$) in a $200\,\mathrm{nm}$ LPCVD $\mathrm{SiN_x}$ membrane ($0.5\times 0.5\,\mathrm{mm}$ window, $R_{\mathrm{sink}}=250\,\mu\mathrm{m}$, $40^\circ$ tilt)~[1,2].
+
+\textbf{Optical Verification.} Primary calibration~[2] defines $w_x=3.7\,\mu\mathrm{m}$ and $w_y=5.2\,\mu\mathrm{m}$ as \textbf{specimen-plane $1/e^2$ irradiance radii} ($I=\frac{2P_{\mathrm{spec}}}{\pi w_x w_y}e^{-2x^2/w_x^2-2y^2/w_y^2}$), where $w_y=5.2\,\mu\mathrm{m}$ already incorporates oblique tilt projection (avoiding tilt double-counting). Exact 2D polar quadrature places $f_{\mathrm{hole}}=14.93\%$ ($0.149265$) of beam power inside the central aperture, $10.51\%$ across neighboring holes, and $74.57\%$ on the coated $\mathrm{SiN_x}$ web. Abeles transfer-matrix optics at $785\,\mathrm{nm}$ ($40^\circ$ unpolarized) gives $\alpha_{\mathrm{Gr+WSe}_x}=7.27\%$ and $\alpha_{\mathrm{MoSe2+WSe}_x}=10.60\%$, and proves that $200\,\mathrm{nm}$ $\mathrm{SiN_x}$ ($n d=402\,\mathrm{nm}\approx 0.51\lambda$) acts as a \textbf{half-wave Fabry-P\'erot absentee layer}, so the coated $\mathrm{SiN_x}$ web absorbs $10.65\%$ and drives radial support heating.
+
+\textbf{Lumped vs.\ Distributed Passive Theory.} For single-mode balance $C\,\dot{\Delta T}=P_{\mathrm{abs}}(t)-G\Delta T$ ($\tau=C/G$), rectangular heating gives $\Delta T(t)=\frac{P_{\mathrm{abs}}}{G}(1-e^{-t/\tau})$ ($0\le t\le t_p$) and cooling $\Delta T(t_p)e^{-(t-t_p)/\tau}$, satisfying $P_{\mathrm{abs}}=0\Rightarrow\Delta T=0$, initial slope $P_{\mathrm{abs}}/C$, steady state $P_{\mathrm{abs}}/G$, and $\int_0^\infty G\Delta T\,dt=P_{\mathrm{abs}}t_p$. Single-mode $R(\tau)=\frac{1-e^{-0.0003/\tau}}{1-e^{-0.010/\tau}}\in(0.03,1)$ crosses $5\%, 10\%, 25\%, 50\%, 75\%$ drops at $\tau=100.1, 130.3, 216.4, 432.8, 1042.9\,\mu\mathrm{s}$ (Fig.~2b). Self-adjointness of the passive heat equation guarantees $\Delta T(t)=P\sum_i R_i(1-e^{-t/\tau_i})$ with $R_i\ge 0$ for collocated heating/observation, making $R_{\mathrm{multi}}=\sum_i w_i(t_2)R_{\mathrm{single}}(\tau_i)$ a convex combination. Crucially, continuous-wave ($\mathrm{CW}$) thermometry fixes only $R_{\mathrm{CW}}=\sum_i R_i$ and leaves transient $R\in(0.03,1)$ non-unique without first-principles heat capacities $C_i$ (Fig.~3d).
+
+\colfig{0.88}{figures/model/fig2_regime_map.pdf}{Figure 2. \normalfont\textbf{(a)} Pulse-width vs.\ relaxation-time regime map and physical mode envelopes. \textbf{(b)} Single-mode $R(\tau)$ thresholds vs.\ coupled 2-field PDE ratio $R_{\mathrm{mean}}=0.767$.}
+
+\section{Checks, Three-Case Predictions \& Spatial Gradient}
+\textbf{Mandatory Checks.} (1) \textit{Zero-power check:} $P_{\mathrm{nom}}=0\Rightarrow T(t)\equiv 298.000\,\mathrm{K}$ ($\text{max error}=0.0\,\mathrm{K}$). (2) \textit{CW $77\,\mathrm{K}$ bare $\mathrm{MoSe_2}$ EELS check:} Tongay vibronic inversion of the 7 digitized exciton-A peaks gives $17.88\,\mathrm{K/mW}$ OLS (published $17.0\,\mathrm{K/mW}$; Fig.~3c). With $\kappa_{\mathrm{MoSe2,77K}}=54\,\mathrm{W\,m^{-1}\,K^{-1}}$, $\kappa_{\mathrm{SiNx,77K}}=7.0\,\mathrm{W\,m^{-1}\,K^{-1}}$, and Maxwell-Rayleigh porous factor $\eta_{\mathrm{por}}=\frac{1-\phi}{1+\phi}=0.6098$, lossless delivery ($\eta_{\mathrm{deliv}}=1$) predicts $64.37\,\mathrm{K/mW}$ hole-mean. Because \texttt{specimen\_plane\_pulse\_power\_mW} is blank in metadata, we fit \textbf{solely} $\eta_{\mathrm{deliv}}=P_{\mathrm{spec}}/P_{\mathrm{nom}}=0.2623$ ($[0.0886,0.6909]$) to $16.89\,\mathrm{K/mW}$ ($17.0\,\mathrm{K/mW}$ anchor; never fitted to movies), while reporting unfitted $\eta_{\mathrm{deliv}}=1$ in parallel. Radiation shifts peak $T$ by $\le 0.5\,\mathrm{K}$ ($<1.5\%$ energy share).
+
+\par\vspace{2pt}\noindent
+\begin{minipage}{\columnwidth}
+\centering
+{\scriptsize\textbf{\color{accent}Table 1.} Verified 2-Field PDE End-of-Pulse Temperatures ($T_0=298.0\,\mathrm{K}$, $9.2\,\mathrm{mW}$). Brackets: CW-consistent bounds; parentheses: unfitted $\eta_{\mathrm{deliv}}=1$ mean.\par}\vspace{2pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Case} & \textbf{Hole Mean $T$ (K)} & \textbf{Center $T$ (K)} & \textbf{$\Delta T_{\mathrm{c\text{-}rim}}$} & \textbf{$\tau_{\mathrm{hole}}$ / $\tau_{\mathrm{win}}$} \\
+\midrule
+1: Gr, $10\,\mathrm{ms}$ & $\mathbf{398.1}$ $[329.7,468.9]$ $(680)$ & $400.8$ $[330.4,471.7]$ & $5.5\,\mathrm{K}$ & $1.9\,\mathrm{ns}$ / $3.1\,\mathrm{ms}$ \\
+2: $\mathrm{MoSe_2}$, $10\,\mathrm{ms}$ & $\mathbf{541.8}$ $[382.3,711.9]$ $(1228)$ & $622.0$ $[411.3,876.9]$ & $158.1\,\mathrm{K}$ & $43\,\mathrm{ns}$ / $3.4\,\mathrm{ms}$ \\
+3: $\mathrm{MoSe_2}$, $300\,\mu\mathrm{s}$ & $\mathbf{485.0}$ $[368.6,632.9]$ $(1011)$ & $565.1$ $[397.6,819.7]$ & $158.1\,\mathrm{K}$ & $43\,\mathrm{ns}$ / $3.4\,\mathrm{ms}$ \\
+\midrule
+\multicolumn{5}{@{}l@{}}{\textbf{Paired Ratio $R=\Delta T_{300\mu\mathrm{s}}/\Delta T_{10\mathrm{ms}}$:} Mean $\mathbf{0.767}$ $[0.643,0.941]$; Center $\mathbf{0.825}$ $[0.689,0.963]$} \\
+\bottomrule
+\end{tabular}%
+}
+\end{minipage}\par\vspace{3pt}
+
+\colfig{0.82}{figures/model/fig3_spatial_and_cw_nonuniqueness.pdf}{Figure 3. \normalfont\textbf{(a,b)} 2D elliptical PDE $T(x,y)$ at $300\,\mu\mathrm{s}$ ($\Delta T_{\mathrm{ctr\text{-}rim}}=159.1\,\mathrm{K}$, rim anisotropy $2.1\,\mathrm{K}$) vs.\ 1D radial profiles ($L_{\mathrm{diff}}=62\,\mu\mathrm{m}$). \textbf{(c)} $77\,\mathrm{K}$ CW EELS calibration audit. \textbf{(d)} CW-matched models with distinct transients.}
+
+% ==============================================================================
+% PAGE 2: FULL-WIDTH EXPERIMENTAL MOVIES BANNER + BALANCED 2-COLUMN SYNTHESIS & DESIGN
+% ==============================================================================
+\twocolumn[{%
+\begin{center}
+  \begin{minipage}[t]{0.492\textwidth}
+    \includegraphics[width=\linewidth]{figures/experiment/fig_exp1_graphene_9p2mW.pdf}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.492\textwidth}
+    \includegraphics[width=\linewidth]{figures/experiment/fig_exp2_mose2_9p2mW.pdf}
+  \end{minipage}\\[2pt]
+  \parbox{0.99\textwidth}{\scriptsize\textbf{\color{accent}Figure 4.} \textbf{Calibrated in situ HRTEM movie quantification at $9.2\,\mathrm{mW}$ (frames 76--80 after 75 prior $0.5\,\mathrm{Hz}$ staircase pulses):} \textbf{Left (Movie S1, Graphene, $0.0296\,\mathrm{nm/px}$):} Se-rich vertical $\mathrm{WSe}_{2+x}$ $(002)$ ribbons ($d_{002}=0.668\pm 0.022\,\mathrm{nm}$ real-space; $0.73\,\mathrm{nm}$ local FFT; $7.95\%$ area fraction), consistent with cooler Regime I ($398\,\mathrm{K}$). \textbf{Right (Movie S2, $\mathrm{MoSe_2}$, $0.0591\,\mathrm{nm/px}$):} $13.7\times$ suppression of vertical ribbons ($0.58\%$) and $+40\%$ planar poly-$\{100\}$ $\mathrm{WSe_2}$ domain emergence ($622\,\mathrm{K}$ center, Regime II), preceding an $8.5\times$ epitaxial Bragg surge at $13.4\text{--}14.9\,\mathrm{mW}$.}
+\end{center}
+\vspace{4pt}
+}]
+
+\textbf{Range Overlap vs.\ Paired Ordering.} Unpaired absolute temperature ranges for Cases 2 and 3 overlap in Table~1 due to $>2\times$ scale uncertainty in $\eta_{\mathrm{deliv}}$, $\alpha$, and $\kappa_{\mathrm{SiNx}}$ (Fig.~5a). Yet on any single specimen, $\eta_{\mathrm{deliv}}$ and $\alpha$ cancel algebraically in $R=\Delta T_{300\mu\mathrm{s}}/\Delta T_{10\mathrm{ms}}$ ($0.7669$ for both CW-fitted and unfitted $\eta_{\mathrm{deliv}}=1$, span $=0.0$; Fig.~5b), forcing Case 3 to be strictly $6\%\text{--}36\%$ cooler in $\Delta T$ while cutting total thermal impulse by $33.3\times$, pulse-on dose by $45.1\times$, and $0.5\,\mathrm{Hz}$ ($2\,\mathrm{s}$) inter-pulse residual to $0\,\mathrm{K}$ ($<10^{-90}\,\mathrm{K}$).
+
+\textbf{Stretch Goal (Center-to-Edge $\Delta T$ at $300\,\mu\mathrm{s}$).} Because $\tau_{\mathrm{hole}}=43.1\,\mathrm{ns}\ll 300\,\mu\mathrm{s}$ and coated $\mathrm{MoSe_2}$ has $20\times$ lower sheet conductance than graphene ($\kappa_{\mathrm{MoSe2}}=30$ vs.\ $1200\,\mathrm{W\,m^{-1}\,K^{-1}}$), $\mathrm{MoSe_2}$ sustains $\Delta T_{\mathrm{ctr\text{-}rim}}=\mathbf{158.1\,\mathrm{K}}$ ($[57.5,386.0]\,\mathrm{K}$ 1D radial; $159.1\,\mathrm{K}$ 2D homogenized elliptical with $2.11\,\mathrm{K}$ rim anisotropy; $157.1\,\mathrm{K}$ explicit periodic holey array), unchanged from $10\,\mathrm{ms}$, whereas graphene is radially isothermal ($5.5\,\mathrm{K}$). Raising $300\,\mu\mathrm{s}$ power to $28\,\mathrm{mW}$ (as in published single-shot rapid crystallization~[1]) triples $\Delta T_{\mathrm{ctr\text{-}rim}}$ to $\sim 480\,\mathrm{K}$ across $r_h=1.25\,\mu\mathrm{m}$, risking central $\mathrm{Se}$ depletion/dewetting while the hole rim lags in Regime I/II; thus HRTEM/SAED imaging on $\mathrm{MoSe_2}$ must log and control radial ROI position $r/r_h$.
+
+\section{Movie Synthesis \& Follow-Up Experiment Design}
+\textbf{Synthesis with Movies S1 \& S2.} Figure~4 validates our substrate thermal ordering (strictly respecting the 75 prior staircase pulses and never treating image contrast as thermometry or $4\,\mathrm{fps}$ playback as sub-ms kinetics): at $9.2\,\mathrm{mW}$, conductive graphene remains in Regime I ($\sim 398\,\mathrm{K}$, matching $160\,^\circ\mathrm{C}=433\,\mathrm{K}$ calibrated E-chip nanocrystals in SI Fig.~S11b) and traps metastable vertical $(002)$ ribbons ($0.67\,\mathrm{nm}$), whereas resistive $\mathrm{MoSe_2}$ reaches $622\,\mathrm{K}$ at hole center (exceeding the $300\,^\circ\mathrm{C}=573\,\mathrm{K}$ Regime II threshold) and directly nucleates planar 2D $\mathrm{WSe_2}$ nanodomains before dewetting at $16.7\,\mathrm{mW}$ (vs.\ $20.0\,\mathrm{mW}$ on graphene).
+
+\colfig{0.90}{figures/model/fig4_sensitivity_and_experiment_design.pdf}{Figure 5. \normalfont\textbf{(a,b)} Tornado sensitivity on absolute $T_{\mathrm{mean}}$ vs.\ scale-invariant $R_{\mathrm{mean}}$. \textbf{(c)} Predicted peak-$T$ signature of Fixed-Power (Arm A) vs.\ Fixed-Energy (Arm B) pulse-width sweep and falsifiable overturning threshold.}
+
+\textbf{Recommended Two-Arm Follow-Up Experiment.} On virgin $\mathrm{a\text{-}WSe}_x/\mathrm{MoSe_2}$ ($r\le 0.3\,\mu\mathrm{m}$, $0.5\,\mathrm{Hz}$), run a \textbf{matched cumulative on-time sweep} ($N\cdot t_p=50\,\mathrm{ms}$ at fixed $P_{\mathrm{nom}}=9.2$ and $13.5\,\mathrm{mW}$) over $t_p\in[100\,\mathrm{ns},10\,\mathrm{ms}]$ (Arm A, Fig.~5c), contrasted with a safe fixed-energy arm ($E_p=2.76\,\mu\mathrm{J}$ capped at $t_p\ge 185\,\mu\mathrm{s}$ so $P_{\mathrm{nom}}<15\,\mathrm{mW}$; holding $E_p$ constant below $100\,\mu\mathrm{s}$ spikes $P_{\mathrm{nom}}\ge 28\text{--}276\,\mathrm{mW}$, causing catastrophic central $\mathrm{Se}$ ablation since $\tau_{\mathrm{hole}}\ll t_p$).
+
+\textbf{Falsifiable Overturning Measurement.} Compare $167\times 300\,\mu\mathrm{s}$ vs.\ $5\times 10\,\mathrm{ms}$ pulses at $9.2\,\mathrm{mW}$ ($50\,\mathrm{ms}$ total on-time) via SAED $\{100\}$ ring emergence ($\Delta I_{\{100\}}/I_{\mathrm{bg}}$) and core-loss EELS $\mathrm{Se/W}$ ratio (or gated low-loss EELS exciton-A shift $\Delta E_A$). If $167\times 300\,\mu\mathrm{s}$ pulses yield $\Delta I_{\{100\}}/I_{\mathrm{bg}}<0.05$ (no crystallization above $0\,\mathrm{mW}$ baseline) or gated EELS measures $\Delta E_A(300\,\mu\mathrm{s})/\Delta E_A(10\,\mathrm{ms})<0.50$ ($\tau_{\mathrm{eff}}>433\,\mu\mathrm{s}$), constant-power $9.2\,\mathrm{mW}$ testing is overturned in favor of power-compensated ($14\text{--}18\,\mathrm{mW}$) $300\,\mu\mathrm{s}$ pulses.
+
+\vspace{3pt}
+\noindent\colorbox{tint}{\parbox{\dimexpr\columnwidth-2\fboxsep\relax}{\scriptsize
+\textbf{\color{accent}Reproducibility \& Independent Verification:} Full pipeline reproduces all CSV/JSON tables and vector PDFs in one command (\texttt{python3 run\_simulation.py --all}) or interactively (\texttt{--substrate MoSe2 --power-mw 9.2 --pulse-us 300} and \texttt{notebooks/Challenge\_2\_9\_Laser\_Heating\_TEM.ipynb}). Validated by \textbf{16/16} automated \texttt{pytest} checks (energy balance $<1.3\times 10^{-9}$, 2nd-order mesh convergence, 1D vs.\ 2D PDE agreement within $0.20\%$ on $R_{\mathrm{mean}}$) and \textbf{8/8} independent from-scratch audit checks (\texttt{src/experiment/independent\_checks.py}).}}
+
+\vspace{3pt}
+{\scriptsize\color{muted}\textbf{References:} [1] C.~Liu \textit{et al.}, \textit{ACS Nano} \textbf{15}, 8638--8652 (2021) \& SI; C.~Liu, Ph.D.\ Thesis, UTK (2020). [2] Y.~Wu, C.~Liu \textit{et al.}, \textit{Microsc.\ Microanal.} \textbf{24}, 647--656 (2018). [3] Y.~Li \textit{et al.}, \textit{PRB} \textbf{90}, 205422 (2014); X.~Zhang \textit{et al.}, \textit{Nano Lett.} \textbf{15}, 6586 (2015); J.~H.~Seol \textit{et al.}, \textit{Science} \textbf{328}, 213 (2010); D.~R.~Queen \& F.~Hellman, \textit{RSI} \textbf{80}, 063901 (2009).}
+
+\end{document}

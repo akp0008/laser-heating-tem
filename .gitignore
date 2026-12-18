@@ -1,0 +1,39 @@
+# Python caches, environments, and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# LaTeX temporary build files (keep .tex and compiled .pdf deliverables tracked!)
+*.aux
+*.log
+*.out
+*.nav
+*.snm
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.vrb
+*.bbl
+*.blg
+
+# Large external raw binary downloads & intermediate text/image dumps
+# (Starter package, 2.9_README.md, verified JSON/CSV tables, and final figures remain tracked)
+data/raw/*.mp4
+data/raw/*.pdf
+data/raw/hackathon_*.html
+data/raw/figshare_collection_*.json
+data/processed/*.txt
+data/processed/*.png
+data/processed/movie_frames_preview/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db

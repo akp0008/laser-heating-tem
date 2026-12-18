@@ -1,0 +1,262 @@
+{
+  "metadata": {
+    "challenge_id": "2.9",
+    "challenge_title": "How does pulse width change laser heating in a TEM?",
+    "proposer": "Ben Wolf, Waviks, Inc. (ben.wolf@waviks.com)",
+    "author_attribution": "Ayush Kumar Pandey, Department of Physics, Indian Institute of Technology Roorkee, India",
+    "primary_study": {
+      "authors": "Chenze Liu et al.",
+      "journal": "ACS Nano",
+      "volume": 15,
+      "year": 2021,
+      "pages": "8638-8652",
+      "doi": "10.1021/acsnano.1c00571",
+      "supporting_collection_url": "https://acs.figshare.com/collections/Understanding_Substrate-Guided_Assembly_in_van_der_Waals_Epitaxy_by_i_in_Situ_i_Laser_Crystallization_within_a_Transmission_Electron_Microscope/5409492",
+      "open_companion_url": "https://trace.tennessee.edu/server/api/core/bitstreams/e766c9eb-a0e3-4f67-b7de-2b4e2ac0d5e8/content",
+      "beam_radius_reference_url": "https://par.nsf.gov/servlets/purl/10084719#page=4"
+    },
+    "verification_status": "stage1_and_stage2_pdfs_verified",
+    "source_files_verified": [
+      "data/raw/2.9_README.md",
+      "data/raw/starter/start-here.html",
+      "data/raw/starter/published-exposure-metadata.csv",
+      "data/raw/starter/figure-s5-pulse-schedule.csv",
+      "data/raw/starter/figure-s10-cw-mose2-eels.csv",
+      "data/raw/starter/movie-frame-pulse-map.csv",
+      "data/raw/hackathon_submissions.html",
+      "data/raw/hackathon_awards.html",
+      "data/raw/beam_radius_ref_nsf10084719.pdf",
+      "data/raw/acsnano_1c00571_SI.pdf",
+      "data/raw/open_companion_utk.pdf"
+    ]
+  },
+  "required_cases_and_checks": {
+    "initial_temperature_K": 298.0,
+    "nominal_power_definition": "Use reported laser power (9.2 mW) as nominal pulse-on power; show heating and cooling on an elapsed time axis starting at laser turn-on. Movie temperatures are predictions.",
+    "governing_lumped_equation": "C d(Delta T)/dt = P_abs(t) - G Delta T",
+    "pulsed_cases": [
+      {
+        "case_id": "case1_graphene_10ms",
+        "starter_label": "S1 published setting",
+        "metadata_record_id": "S1-c",
+        "substrate": "CVD graphene (monolayer)",
+        "precursor": "amorphous WSex",
+        "reported_power_mW": 9.2,
+        "pulse_width_s": 0.010,
+        "pulse_width_display": "10 ms",
+        "T0_K": 298.0
+      },
+      {
+        "case_id": "case2_mose2_10ms",
+        "starter_label": "S2 published setting",
+        "metadata_record_id": "S2-c",
+        "substrate": "CVD MoSe2 (monolayer)",
+        "precursor": "amorphous WSex",
+        "reported_power_mW": 9.2,
+        "pulse_width_s": 0.010,
+        "pulse_width_display": "10 ms",
+        "T0_K": 298.0
+      },
+      {
+        "case_id": "case3_mose2_300us",
+        "starter_label": "S2 shorter-pulse test",
+        "metadata_record_id": "S2-c (hypothetical shorter pulse)",
+        "substrate": "CVD MoSe2 (monolayer)",
+        "precursor": "amorphous WSex",
+        "reported_power_mW": 9.2,
+        "pulse_width_s": 0.0003,
+        "pulse_width_display": "300 us",
+        "T0_K": 298.0,
+        "note": "Change ONLY the pulse width relative to Case 2."
+      }
+    ],
+    "mandatory_checks": {
+      "zero_power_check": "Verify that zero power (P = 0) keeps the film at its starting temperature (298 K).",
+      "cw_mose2_77K_check": {
+        "sample": "bare suspended monolayer MoSe2 on holey SiNx",
+        "mount_temperature_K": 77.0,
+        "irradiation_mode": "continuous wave",
+        "published_steady_state_slope_K_per_mW": 17.0,
+        "source": "Note S1 and Figure S10 (10.1021/acsnano.1c00571.s001) and figure-s10-cw-mose2-eels.csv",
+        "requirement": "Compare modeled steady-state temperature rise per mW with ~17 K/mW and explicitly state which values were used to fit the model."
+      }
+    },
+    "deliverables_checklist": [
+      "Runnable notebook or script with Run All path or one command, listed dependencies, and easily adjustable power and pulse width.",
+      "Heating and cooling curves and estimated end-of-pulse temperature range for all three pulsed cases.",
+      "Summary of zero-power and CW 77 K MoSe2 checks, explicitly stating any fitted values.",
+      "Explanation of how assumptions about absorbed power and heat loss affect the predicted ranges and any overlap.",
+      "One annotated/labeled region from each movie (S1 graphene and S2 MoSe2) at 9.2 mW.",
+      "Recommendation on whether a shorter pulse at the same power is worth testing on MoSe2, plus a concrete follow-up experiment recommendation.",
+      "Name one specific measurement that could change the recommendation.",
+      "Stretch goal: Estimate center-to-edge temperature difference at the end of the 300 us pulse and explain whether it changes the recommendation."
+    ]
+  },
+  "geometry_optics_and_absorptance": {
+    "laser_wavelength_nm": 785.0,
+    "grid_membrane_material": "holey silicon nitride (SiNx)",
+    "grid_membrane_thickness_nm": 200.0,
+    "grid_hole_diameter_um": 2.5,
+    "grid_hole_radius_um": 1.25,
+    "grid_hole_pitch_um": 4.5,
+    "grid_window_width_mm": 0.5,
+    "grid_window_height_mm": 0.5,
+    "grid_tilt_deg": 40.0,
+    "beam_spot": {
+      "reported_spot_a_um": 5.2,
+      "reported_spot_b_um": 3.7,
+      "starter_exact_wording": "Start with rows S1-c and S2-c for geometry, beam size and absorptance estimates. Beam-radius reference: https://par.nsf.gov/servlets/purl/10084719#page=4",
+      "csv_column_names": ["reported_spot_a_um", "reported_spot_b_um"],
+      "definition_verification_status": "VERIFIED from Wu, Liu et al., Microsc. Microanal. 24 (2018) 647-656, p. 650 Eq. (1) & Table 1 (par.nsf.gov/servlets/purl/10084719#page=4) and Chenze Liu UTK dissertation pp. 51, 64.",
+      "verified_convention": "1/e^2 irradiance radii on the tilted sample surface: w_x = 3.7 um, w_y = 5.2 um, with normalized 2D irradiance I(x,y) = (2 P_0 / (pi w_x w_y)) * exp(-2 x^2 / w_x^2 - 2 y^2 / w_y^2).",
+      "tilt_handling_verified": "The major axis w_y = 5.2 um ALREADY incorporates the elliptical projection from sample tilt (~45 deg in Wu 2018: 3.7 / cos(45 deg) = 5.23 um; 40 deg tilt in Liu 2021 reporting the same a = 5.2 um, b = 3.7 um spot). Do NOT divide by cos(40 deg) again and do NOT treat 5.2 and 3.7 as diameters or FWHM.",
+      "optical_delivery_details": "785 nm diode laser coupled via 5 um MFD single-mode fiber, 1x re-imaging lens at ~10 mm working distance (Waviks Vesta / alpha prototype on Zeiss Libra 200MC 200 kV TEM EDX port), pulse width configurable from ~1 ns to CW up to 16 MHz, peak power >200 mW."
+    },
+    "verified_sample_and_precursor_details": {
+      "grid_vendor_and_spec": "Ted Pella PELCO holey SiNx (21712-5 with CVD 1L graphene; 21535-10 bare holey SiNx for transferred CVD 1L MoSe2): 200 nm Si3N4 thickness, 2.5 um hole diameter, 4.5 um hole pitch, 0.5 x 0.5 mm window.",
+      "mose2_flake_size": "CVD-grown 1L MoSe2 triangular/polygonal domain ~30 um edge length transferred via PMMA onto holey SiNx grid (UTK thesis Sec. 2.2.1 p. 40).",
+      "precursor_deposition": "40 PLD shots in vacuum (~5e-6 Torr) at RT from WSe2 target -> amorphous clusters/chains with enough material to form a continuous ~1L (1L-2L) crystalline WSe2 film; initial Se/W = 4.2 by in situ EELS (>5 by XPS), dropping to ~3:1 at 9.2 mW (Regime I) and stoichiometric 2:1 at 13.4-13.5 mW (Regime II) (UTK thesis pp. 64, 71-73).",
+      "absorptance_note_s1_vs_thesis": "ACS Nano Note S1 clarifies that 200 nm SiNx absorbs only ~0.02% at 785 nm so absorption is dominated by ML graphene (2.3%), ML MoSe2 (5-7%), and a-WSex (~5% measured via UV-Vis on 40-shot quartz deposit), while SiNx acts as a large thermal mass / lateral spreading support."
+    },
+    "published_crystallization_and_300us_benchmarks": {
+      "cw_77K_eels_calibration": "Note S1 & Fig. S10: O'Donnell-Chen / Tongay et al. (Nano Lett. 2012) exciton A shift gives ~17 K/mW on bare suspended 1L MoSe2 at 77 K mount (adjusted +221 K to 298 K baseline: 8 mW -> ~160 C, 15 mW -> 280 C, 20 mW -> 360 C).",
+      "slow_thermal_heating_benchmarks_FigS11": "Fusion E-chip slow heating (0.1 C/s, 2 min hold) of a-WSex on amorphous carbon: defective nanocrystals at 160 C (433 K), layered WSe2 crystals at 300 C (573 K). Direct PLD crystallization substrate T = 600 C (873 K).",
+      "published_300us_experiments_FigS4_and_Fig3_12": "Liu et al. actually ran 300 us pulses on a-WSex/MoSe2 at higher powers: single 300 us pulse at 28 mW crystallized 1L-2L WSe2 (SI Fig. S4 / thesis Fig. 3.4), and 300 us multi-pulse (0.5 Hz) domain rotation/coalescence was imaged at 22-29 mW (thesis Fig. 3.12, p. 78-80). Authors note 300 us 'just reaches a steady state within this pulse width (no dwell time)' with 'reduced temperature produced in the SiNx membrane and 2D substrates' compared to 10 ms.",
+      "regime_thresholds_10ms_staircase": {
+        "graphene_S1": "Unchanged <= 6 mW; first nanocrystals at 7.1 mW; peak density of vertically aligned Se-rich WSe_{2+x} (d_002 ~ 0.70-0.74 nm, 2 layers tall) at 9.2 mW; complete conversion to planar polycrystalline 2H-WSe2 (Se/W ~ 2.0) at 13.4 mW; decomposition/dewetting into W-rich NPs at 17.1-20.0 mW.",
+        "mose2_S2": "Amorphous 0-5.4 mW; crystallization starts at 7.1 mW; planar polycrystalline 2D WSe2 nanodomains with Moire fringes (NO vertical 0.7 nm domains) at 9.2 mW; epitaxial single-crystal 2H/3R alignment with MoSe2 at 13.5 mW; dewetting/WSe2 removal exposing bare MoSe2 at 14.9-16.7 mW."
+      }
+    },
+    "absorptance_estimates_at_785nm": {
+      "monolayer_CVD_graphene_pct": {"low": 2.3, "high": 2.3},
+      "monolayer_CVD_MoSe2_pct": {"low": 5.0, "high": 7.0},
+      "initial_amorphous_WSex_precursor_pct": 5.0,
+      "holey_SiNx_grid_200nm_pct": 0.02
+    },
+    "explicitly_blank_metadata_columns_in_starter_csv": [
+      "movie_frame_index",
+      "movie_time_s",
+      "image_scale_nm_per_pixel",
+      "specimen_plane_pulse_power_mW",
+      "measured_peak_temperature_K",
+      "measured_peak_temperature_uncertainty_K"
+    ]
+  },
+  "published_exposure_metadata_key_rows": {
+    "S1-c": {
+      "movie_id": "S1",
+      "source_panel": "ACS Nano Fig. 3c (p. 8642; open companion p. 68)",
+      "condition": "laser_treated",
+      "reported_laser_power_mW": 9.2,
+      "pulse_width_ms": 10.0,
+      "repetition_rate_Hz": 0.5,
+      "protocol_pulses_per_power_step": 5,
+      "precursor_film": "amorphous WSex",
+      "substrate": "CVD graphene",
+      "substrate_layers": 1,
+      "substrate_absorptance_pct": [2.3, 2.3],
+      "initial_precursor_absorptance_pct": 5.0,
+      "grid_absorptance_pct": 0.02,
+      "movie_doi_url": "https://doi.org/10.1021/acsnano.1c00571.s002",
+      "movie_direct_url": "https://ndownloader.figshare.com/files/27830016",
+      "notes": "Representative panel from a power staircase. Pulse count describes the protocol for each treated step."
+    },
+    "S2-c": {
+      "movie_id": "S2",
+      "source_panel": "ACS Nano Fig. 5c (p. 8643; open companion p. 75)",
+      "condition": "laser_treated",
+      "reported_laser_power_mW": 9.2,
+      "pulse_width_ms": 10.0,
+      "repetition_rate_Hz": 0.5,
+      "protocol_pulses_per_power_step": 5,
+      "precursor_film": "amorphous WSex",
+      "substrate": "CVD MoSe2",
+      "substrate_layers": 1,
+      "substrate_absorptance_pct": [5.0, 7.0],
+      "initial_precursor_absorptance_pct": 5.0,
+      "grid_absorptance_pct": 0.02,
+      "movie_doi_url": "https://doi.org/10.1021/acsnano.1c00571.s003",
+      "movie_direct_url": "https://ndownloader.figshare.com/files/27830019",
+      "notes": "Representative panel from a power staircase. Pulse count describes the protocol for each treated step. (Note: S2-f published panel false-colors exposed MoSe2 after WSe2 removal; use raw movie for image analysis.)"
+    },
+    "all_panel_powers_mW": {
+      "S1_graphene": {"S1-a": 0, "S1-b": 7.1, "S1-c": 9.2, "S1-d": 13.4, "S1-e": 17.1, "S1-f": 20.0},
+      "S2_MoSe2": {"S2-a": 0, "S2-b": 7.1, "S2-c": 9.2, "S2-d": 13.5, "S2-e": 14.9, "S2-f": 16.7}
+    }
+  },
+  "cw_mose2_77K_eels_table": {
+    "source_csv": "data/raw/starter/figure-s10-cw-mose2-eels.csv",
+    "mount_temperature_K": 77.0,
+    "published_slope_K_per_mW": 17.0,
+    "data": [
+      {"reported_laser_power_mW": 0.0, "approx_exciton_A_peak_eV": 1.560},
+      {"reported_laser_power_mW": 5.4, "approx_exciton_A_peak_eV": 1.541},
+      {"reported_laser_power_mW": 9.2, "approx_exciton_A_peak_eV": 1.513},
+      {"reported_laser_power_mW": 13.5, "approx_exciton_A_peak_eV": 1.505},
+      {"reported_laser_power_mW": 16.1, "approx_exciton_A_peak_eV": 1.484},
+      {"reported_laser_power_mW": 23.5, "approx_exciton_A_peak_eV": 1.429},
+      {"reported_laser_power_mW": 27.5, "approx_exciton_A_peak_eV": 1.404}
+    ]
+  },
+  "pulse_schedule_and_movie_frame_map_summary": {
+    "figure_s5_schedule": {
+      "total_steps": 46,
+      "pulses_per_step": 5,
+      "total_pulses": 230,
+      "pulse_width_ms": 10.0,
+      "pulse_spacing_s": 2.0,
+      "repetition_rate_Hz": 0.5,
+      "power_range_mW": [0.6, 20.4],
+      "step_16_9p2mW": {
+        "power_step": 16,
+        "approx_laser_power_mW": 9.2,
+        "first_pulse_number": 76,
+        "last_pulse_number": 80,
+        "prior_pulses_count": 75,
+        "prior_power_range_mW": [0.6, 8.9]
+      }
+    },
+    "movie_S1_graphene": {
+      "filename": "nn1c00571_si_002.mp4",
+      "frame_index_range_0_based": [0, 230],
+      "total_frames": 231,
+      "playback_fps_from_map": 4.0,
+      "playback_duration_s": 57.5,
+      "frames_at_9p2mW_0_based": [76, 77, 78, 79, 80],
+      "playback_time_at_9p2mW_s": [19.0, 20.0],
+      "max_power_label_mW": 20.4
+    },
+    "movie_S2_MoSe2": {
+      "filename": "nn1c00571_si_003.mp4",
+      "frame_index_range_0_based": [0, 177],
+      "total_frames": 178,
+      "playback_fps_from_map": 4.0,
+      "playback_duration_s": 44.25,
+      "frames_at_9p2mW_0_based": [76, 77, 78, 79, 80],
+      "playback_time_at_9p2mW_s": [19.0, 20.0],
+      "max_power_label_mW": 16.7,
+      "map_anomaly_note": "Frames 26-30 show 5.4 mW label in S2 vs 5.6 mW in Figure S5 (flagged sequence_order_power_differs); final step 36 (16.7 mW) has only 2 frames (176-177)."
+    },
+    "worked_image_example_graphene_9p2mW": {
+      "published_line_peak_positions_nm": [0.46, 1.16, 1.84, 2.61],
+      "adjacent_spacings_nm": [0.70, 0.68, 0.77],
+      "mean_spacing_nm": 0.717,
+      "interpretation": "Approximately 0.7 nm fringe spacing, evidence of local layered order (consistent with WSe2 (002) c-axis van der Waals layer spacing ~0.65 nm)."
+    }
+  },
+  "hackathon_submission_requirements": {
+    "deadline": "December 17, 2026, 11:59 PM EST",
+    "required_components": [
+      "Short video (~2 minutes) explaining approach and results",
+      "1-2 page project summary",
+      "Publicly accessible link to final code (GitHub commit, ZIP, or notebook) with README"
+    ],
+    "relevant_awards": [
+      "Quantum Design Award (Overall Winner, $7,000)",
+      "The QD Beyond The Surface Award ($3,000)",
+      "Waviks Award ($500)",
+      "MSA Student Council Best Student Team ($500 + MSA 2027 PMC registration)",
+      "npj Computational Materials Award ($200)"
+    ]
+  }
+}

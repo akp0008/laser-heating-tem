@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "laser-tem"
+version = "0.1.0"
+description = "Transient and steady-state laser heating models for thin membranes in a TEM (Microscopy Hackathon 3 Challenge 2.9)"
+authors = [
+  { name = "Ayush Kumar Pandey", affiliation = "Department of Physics, Indian Institute of Technology Roorkee, India" }
+]
+requires-python = ">=3.8"
+dependencies = [
+  "numpy>=1.22",
+  "scipy>=1.9",
+  "matplotlib>=3.5",
+  "pandas>=1.4",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.0",
+  "jupyter>=1.0",
+  "nbconvert>=7.0",
+]
+
+[project.scripts]
+laser-tem-pipeline = "laser_tem.pipeline:run_all"
+
+[tool.setuptools.packages.find]
+where = ["src"]

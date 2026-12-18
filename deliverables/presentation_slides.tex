@@ -1,0 +1,182 @@
+\documentclass[10pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[paperwidth=25.4cm,paperheight=14.2875cm,top=0mm,bottom=0mm,left=0mm,right=0mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\graphicspath{{../}{./}}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{075C57}
+\definecolor{ink}{HTML}{192A32}
+\definecolor{muted}{HTML}{415865}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{warnbg}{HTML}{FFF4E5}
+\definecolor{warnink}{HTML}{8A3B00}
+
+\pagestyle{empty}
+\setlength{\topskip}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\fboxsep}{2.2mm}
+
+\newcommand{\slideframe}[4][\newpage]{%
+  \noindent\vbox to 13.98cm{%
+    \colorbox{accent}{\parbox[c][1.22cm][c]{\dimexpr25.4cm-2\fboxsep\relax}{%
+      \hspace{5mm}{\Large\bfseries\color{white}#3}\hfill{\normalsize\color{tint}Challenge 2.9 $\cdot$ Slide #2/4}\hspace{5mm}%
+    }}\par
+    \vspace{3mm}%
+    \hbox to 25.4cm{\hspace{7.5mm}\parbox[t][11.40cm][t]{23.9cm}{\color{ink}#4}\hspace{7.5mm}}%
+    \vfill
+    \colorbox{tint}{\parbox[c][0.54cm][c]{\dimexpr25.4cm-2\fboxsep\relax}{%
+      \hspace{5mm}{\footnotesize\color{muted}\textbf{Ayush Kumar Pandey} (Dept.\ of Physics, IIT Roorkee, India) $\cdot$ Microscopy Hackathon 3: How does pulse width change laser heating in a TEM?}\hfill{\footnotesize\color{accent}\textbf{Waviks Vesta / ACS Nano 2021}}\hspace{5mm}%
+    }}%
+  }#1%
+}
+
+\begin{document}
+\sffamily
+
+% ==============================================================================
+% SLIDE 1: PROBLEM, GEOMETRY & OPTICAL PHYSICS (0:00 - 0:25)
+% ==============================================================================
+\slideframe{1}{1. Specimen Geometry, Elliptical Beam Optics \& Absorbed Power}{%
+  \begin{minipage}[t]{0.465\linewidth}\vspace{0pt}
+    \colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\normalsize
+      \textbf{\color{accent}Scientific Question:} Does shortening a $785\,\mathrm{nm}$, $9.2\,\mathrm{mW}$ TEM laser pulse $33.3\times$ ($10\,\mathrm{ms}\to 300\,\mu\mathrm{s}$) proportionally cool $\mathrm{a\text{-}WSe}_x/\mathrm{MoSe_2}$, or primarily cut high-$T$ dwell time?
+    }}\\[3.5mm]
+    {\normalsize
+    \textbf{\color{accent}Verified Optical \& Holey-Grid Physics:}
+    \vspace{1.5mm}
+    \begin{itemize}\setlength{\itemsep}{2.5mm}\setlength{\leftmargini}{1.3em}
+      \item \textbf{Elliptical Beam ($40^\circ$ tilt):} Verified $1/e^2$ irradiance radii $w_x=3.7\,\mu\mathrm{m}$, $w_y=5.2\,\mu\mathrm{m}$ on tilted specimen plane (no tilt double-counting); peak $I_0=30.5\,\mathrm{kW/cm^2}$ at $9.2\,\mathrm{mW}$.
+      \item \textbf{Spatial Power Split ($2.5\,\mu\mathrm{m}$ holes, $4.5\,\mu\mathrm{m}$ pitch):}
+        \vspace{1mm}
+        \begin{itemize}\small\setlength{\itemsep}{1mm}
+          \item Central suspended hole ($r_h=1.25\,\mu\mathrm{m}$): $\mathbf{f_{\mathrm{hole}}=14.93\%}$
+          \item Neighboring holes: $\mathbf{10.51\%}$ \quad ($\phi=24.24\%$ open porosity)
+          \item Coated $200\,\mathrm{nm}$ $\mathrm{SiN_x}$ web: $\mathbf{74.57\%}$
+        \end{itemize}
+      \item \textbf{Half-Wave $\mathrm{SiN_x}$ Absentee Resonance ($785\,\mathrm{nm}$):} $n_{\mathrm{SiNx}}d=402\,\mathrm{nm}\approx 0.51\lambda$ ($2\delta\approx 2\pi$)! Coherent $40^\circ$ TMM gives $\alpha_{\mathrm{Gr+WSe}_x}=\mathbf{7.27\%}$ and $\alpha_{\mathrm{MoSe2+WSe}_x}=\mathbf{10.60\%}$ (hole) / $\mathbf{10.65\%}$ (coated $\mathrm{SiN_x}$ web).
+    \end{itemize}
+    }
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.51\linewidth}\vspace{0pt}
+    \centering
+    \includegraphics[width=\linewidth,height=10.3cm,keepaspectratio]{figures/model/fig3_spatial_and_cw_nonuniqueness.pdf}\\[1.5mm]
+    {\footnotesize\color{muted} 2D elliptical PDE $T(x,y)$ across $2.5\,\mu\mathrm{m}$ hole, radial decay, $77\,\mathrm{K}$ CW EELS calibration audit, and CW non-uniqueness.}
+  \end{minipage}
+}
+
+% ==============================================================================
+% SLIDE 2: MULTI-SCALE THERMAL THEORY & CW NON-UNIQUENESS (0:25 - 0:52)
+% ==============================================================================
+\slideframe{2}{2. Multi-Scale Thermal Transport \& Limits of CW Calibration}{%
+  \begin{minipage}[t]{0.465\linewidth}\vspace{0pt}
+    {\normalsize
+    \textbf{\color{accent}Analytical Foundation ($C\,\dot{\Delta T}=P_{\mathrm{abs}}-G\Delta T$):}
+    \vspace{1.5mm}
+    \begin{itemize}\setlength{\itemsep}{2.2mm}\setlength{\leftmargini}{1.3em}
+      \item Single-mode ratio $R(\tau)=\frac{1-e^{-0.0003/\tau}}{1-e^{-0.010/\tau}}\in(0.03,1)$ requires $\tau>\mathbf{100.1\,\mu\mathrm{s}}$ for $5\%$ drop and $\tau>\mathbf{432.8\,\mu\mathrm{s}}$ for $50\%$ drop.
+      \item \textbf{Self-Adjoint Passive PDE:} Collocated heating gives $\Delta T(t)=P\sum_i R_i(1-e^{-t/\tau_i})$ with $R_i\ge 0$, so $R_{\mathrm{multi}}=\sum_i w_i R_{\mathrm{single}}(\tau_i)$ is a strict convex combination.
+      \item \textbf{CW Non-Uniqueness Theorem:} $77\,\mathrm{K}$ CW EELS ($17.0\,\mathrm{K/mW}$; Tongay OLS $17.88\,\mathrm{K/mW}$) fixes $R_{\mathrm{CW}}$ ($\eta_{\mathrm{deliv}}=0.2623$, modeled $16.89\,\mathrm{K/mW}$) yet constrains \textbf{zero} heat capacities $C_i$.
+    \end{itemize}
+    \vspace{3mm}
+    \textbf{\color{accent}First-Principles Timescale Separation:}\\[1.5mm]
+    {\small
+    \begin{tabular}{@{}lll@{}}
+      \toprule
+      \textbf{Physical Subsystem} & \textbf{Timescale $\tau$} & \textbf{State at $300\,\mu\mathrm{s}$} \\
+      \midrule
+      Hole ($\mathrm{WSe}_x$/Graphene) & $\mathbf{1.86\,\mathrm{ns}}$ & $100\%$ saturated \\
+      Hole ($\mathrm{WSe}_x/\mathrm{MoSe_2}$) & $\mathbf{43.1\,\mathrm{ns}}$ & $100\%$ saturated \\
+      $\mathrm{SiN_x}$ near-spot ($4.4\,\mu\mathrm{m}$) & $\mathbf{0.76\,\mu\mathrm{s}}$ & $100\%$ saturated \\
+      $\mathrm{SiN_x}$ window ($250\,\mu\mathrm{m}$) & $\mathbf{3.40\,\mathrm{ms}}$ & $L_{\mathrm{diff}}=62\,\mu\mathrm{m}$ ($R_{\mathrm{rim}}=0.66$) \\
+      \bottomrule
+    \end{tabular}
+    }
+    }
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.51\linewidth}\vspace{0pt}
+    \centering
+    \vspace{4mm}
+    \includegraphics[width=\linewidth,height=9.8cm,keepaspectratio]{figures/model/fig2_regime_map.pdf}\\[2mm]
+    {\footnotesize\color{muted} Pulse-width vs.\ thermal-timescale regime map placing fast hole modes ($\tau\sim 43\,\mathrm{ns}$) and logarithmic $\mathrm{SiN_x}$ window spreading ($\tau\sim 3.4\,\mathrm{ms}$).}
+  \end{minipage}
+}
+
+% ==============================================================================
+% SLIDE 3: THREE-CASE PREDICTIONS, SPATIAL GRADIENT & TEM MOVIES (0:52 - 1:20)
+% ==============================================================================
+\slideframe{3}{3. Three-Case Heating/Cooling Results \& In Situ Movie Synthesis}{%
+  \begin{minipage}[t]{0.485\linewidth}\vspace{0pt}
+    \centering
+    \includegraphics[width=\linewidth,height=5.4cm,keepaspectratio]{figures/model/fig1_heating_cooling_cases.pdf}\\[2.2mm]
+    {\small
+    \setlength{\tabcolsep}{3.5pt}
+    \begin{tabular}{@{}lccc@{}}
+      \toprule
+      \textbf{Case ($9.2\,\mathrm{mW}, 298\,\mathrm{K}$)} & \textbf{Mean $T$ [Range]} & \textbf{Center $T$} & \textbf{$\Delta T_{\mathrm{c\text{-}rim}}$} \\
+      \midrule
+      1: Graphene, $10\,\mathrm{ms}$ & $\mathbf{398.1\,\mathrm{K}}$ $[330,469]$ & $400.8\,\mathrm{K}$ & $5.5\,\mathrm{K}$ \\
+      2: $\mathrm{MoSe_2}$, $10\,\mathrm{ms}$ & $\mathbf{541.8\,\mathrm{K}}$ $[382,712]$ & $622.0\,\mathrm{K}$ & $158.1\,\mathrm{K}$ \\
+      3: $\mathrm{MoSe_2}$, $300\,\mu\mathrm{s}$ & $\mathbf{485.0\,\mathrm{K}}$ $[369,633]$ & $565.1\,\mathrm{K}$ & $158.1\,\mathrm{K}$ \\
+      \bottomrule
+    \end{tabular}
+    }\\[2.2mm]
+    \colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\footnotesize
+      \textbf{\color{accent}Scale-Invariant Ratio:} $R_{\mathrm{center}}=\mathbf{0.825}$ ($-17.5\%$), $R_{\mathrm{mean}}=\mathbf{0.767}$ ($-23.3\%$), strictly invariant to $\eta_{\mathrm{deliv}}$! Zero $0.5\,\mathrm{Hz}$ ($2\,\mathrm{s}$) thermal pile-up.
+    }}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\linewidth}\vspace{0pt}
+    \centering
+    \begin{minipage}[t]{0.49\linewidth}
+      \includegraphics[width=\linewidth,height=5.6cm,keepaspectratio]{figures/experiment/fig_exp1_graphene_9p2mW.pdf}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.49\linewidth}
+      \includegraphics[width=\linewidth,height=5.6cm,keepaspectratio]{figures/experiment/fig_exp2_mose2_9p2mW.pdf}
+    \end{minipage}\\[2.5mm]
+    \colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small
+      \textbf{\color{accent}Movies S1 vs.\ S2 at $9.2\,\mathrm{mW}$ (Frames 76--80, 75 prior pulses):}
+      \vspace{1mm}
+      \begin{itemize}\footnotesize\setlength{\itemsep}{1.5mm}\setlength{\leftmargini}{1.2em}
+        \item \textbf{Movie S1 (Graphene, $398\,\mathrm{K}$, Regime I):} Se-rich vertical $\mathrm{WSe}_{2+x}$ $(002)$ fringes ($d=0.668\pm 0.022\,\mathrm{nm}$ real-space; $0.73\,\mathrm{nm}$ FFT; $7.95\%$ area fraction).
+        \item \textbf{Movie S2 ($\mathrm{MoSe_2}$, $622\,\mathrm{K}$ center, Regime II):} Vertical ribbons suppressed $\mathbf{13.7\times}$ ($0.58\%$); planar poly-$\{100\}$ $\mathrm{WSe_2}$ $+40\%$, preceding $\mathbf{8.5\times}$ epitaxial Bragg surge at $13.4\text{--}14.9\,\mathrm{mW}$.
+      \end{itemize}
+    }}
+  \end{minipage}
+}
+
+% ==============================================================================
+% SLIDE 4: VERDICT, FOLLOW-UP EXPERIMENT & FALSIFIABLE TEST (1:20 - 1:45)
+% ==============================================================================
+\slideframe[]{4}{4. Decision, Follow-Up TEM Experiment \& Falsifiable Overturning Test}{%
+  \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}
+    \colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small
+      \textbf{\color{accent}Verdict on $300\,\mu\mathrm{s}$ at $9.2\,\mathrm{mW}$:} \textbf{WORTH TESTING} to decouple peak temperature ($\sim 80\%$ retained) from $33.3\times$ shorter $\mathrm{Se}$-loss dwell time ($256\times$ lower $1\,\mathrm{eV}$ Arrhenius dose)---step power to $14\text{--}18\,\mathrm{mW}$ for rapid epitaxy, and track radial ROI $r/r_h$ ($\Delta T_{\mathrm{c\text{-}rim}}=158\,\mathrm{K}$ unchanged at $300\,\mu\mathrm{s}$).
+    }}\\[2.8mm]
+    {\small
+    \textbf{\color{accent}Recommended Two-Arm Follow-Up ($0.5\,\mathrm{Hz}$, $r\le 0.3\,\mu\mathrm{m}$):}
+    \vspace{1.2mm}
+    \begin{enumerate}\setlength{\itemsep}{2mm}\setlength{\leftmargini}{1.4em}
+      \item \textbf{Fixed Peak Power ($9.2$ \& $13.5\,\mathrm{mW}$), Matched On-Time ($N t_p=50\,\mathrm{ms}$):} Sweep $t_p\in[100\,\mathrm{ns}, 10\,\mathrm{ms}]$. Predicts mild $\mathrm{SiN_x}$-window step ($0.3\text{--}3\,\mathrm{ms}$), plateau ($1\text{--}100\,\mu\mathrm{s}$), and sharp quench below $\tau_{\mathrm{hole}}\sim 43\,\mathrm{ns}$.
+      \item \textbf{Safe Fixed-Energy Arm ($E_p=2.76\,\mu\mathrm{J}$, $t_p\ge 185\,\mu\mathrm{s}$ only):} \textcolor{warnink}{\textbf{Hazard:}} Holding $E_p$ constant below $100\,\mu\mathrm{s}$ spikes $P_{\mathrm{peak}}\ge 28\text{--}276\,\mathrm{mW}$, vaporizing the hole center ($\tau_{\mathrm{hole}}\ll t_p$).
+    \end{enumerate}
+    }\par\vspace{2.5mm}
+    \colorbox{warnbg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\footnotesize\color{warnink}
+      \textbf{One Measurement That Overturns Recommendation:} Compare $167\times 300\,\mu\mathrm{s}$ vs.\ $5\times 10\,\mathrm{ms}$ pulses at $9.2\,\mathrm{mW}$ ($50\,\mathrm{ms}$ on-time). If SAED $\{100\}$ ring rise $\Delta I_{\{100\}}/I_{\mathrm{bg}}<0.05$ (or gated EELS exciton shift ratio $<0.50$, i.e.\ $\tau_{\mathrm{eff}}>433\,\mu\mathrm{s}$), fixed-power $9.2\,\mathrm{mW}$ is overturned!
+    }}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.50\linewidth}\vspace{0pt}
+    \centering
+    \vspace{1mm}
+    \includegraphics[width=\linewidth,height=10.3cm,keepaspectratio]{figures/model/fig4_sensitivity_and_experiment_design.pdf}\\[1.5mm]
+    {\footnotesize\color{muted} Parameter sensitivity tornado on peak $T$ and $R$, plus predicted $100\,\mathrm{ns}\text{--}10\,\mathrm{ms}$ matched-on-time signature.}
+  \end{minipage}
+}
+
+\end{document}
