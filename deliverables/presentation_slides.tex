@@ -42,58 +42,26 @@
 \sffamily
 
 % ==============================================================================
-% SLIDE 1: PROBLEM, GEOMETRY & OPTICAL PHYSICS (0:00 - 0:25)
+% SLIDE 1: CLEAN PHYSICAL EXPLANATION (OPTICS, TIMESCALES & CW NON-UNIQUENESS)
 % ==============================================================================
-\slideframe{1}{1. Specimen Geometry, Elliptical Beam Optics \& Absorbed Power}{%
-  \begin{minipage}[t]{0.465\linewidth}\vspace{0pt}
-    \colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\normalsize
-      \textbf{\color{accent}Scientific Question:} Does shortening a $785\,\mathrm{nm}$, $9.2\,\mathrm{mW}$ TEM laser pulse $33.3\times$ ($10\,\mathrm{ms}\to 300\,\mu\mathrm{s}$) proportionally cool $\mathrm{a\text{-}WSe}_x/\mathrm{MoSe_2}$, or primarily cut high-$T$ dwell time?
-    }}\\[3.5mm]
-    {\normalsize
-    \textbf{\color{accent}Verified Optical \& Holey-Grid Physics:}
-    \vspace{1.5mm}
-    \begin{itemize}\setlength{\itemsep}{2.5mm}\setlength{\leftmargini}{1.3em}
-      \item \textbf{Elliptical Beam ($40^\circ$ tilt):} Verified $1/e^2$ irradiance radii $w_x=3.7\,\mu\mathrm{m}$, $w_y=5.2\,\mu\mathrm{m}$ on tilted specimen plane (no tilt double-counting); peak $I_0=30.5\,\mathrm{kW/cm^2}$ at $9.2\,\mathrm{mW}$.
-      \item \textbf{Spatial Power Split ($2.5\,\mu\mathrm{m}$ holes, $4.5\,\mu\mathrm{m}$ pitch):}
-        \vspace{1mm}
-        \begin{itemize}\small\setlength{\itemsep}{1mm}
-          \item Central suspended hole ($r_h=1.25\,\mu\mathrm{m}$): $\mathbf{f_{\mathrm{hole}}=14.93\%}$
-          \item Neighboring holes: $\mathbf{10.51\%}$ \quad ($\phi=24.24\%$ open porosity)
-          \item Coated $200\,\mathrm{nm}$ $\mathrm{SiN_x}$ web: $\mathbf{74.57\%}$
-        \end{itemize}
-      \item \textbf{Half-Wave $\mathrm{SiN_x}$ Absentee Resonance ($785\,\mathrm{nm}$):} $n_{\mathrm{SiNx}}d=402\,\mathrm{nm}\approx 0.51\lambda$ ($2\delta\approx 2\pi$)! Coherent $40^\circ$ TMM gives $\alpha_{\mathrm{Gr+WSe}_x}=\mathbf{7.27\%}$ and $\alpha_{\mathrm{MoSe2+WSe}_x}=\mathbf{10.60\%}$ (hole) / $\mathbf{10.65\%}$ (coated $\mathrm{SiN_x}$ web).
-    \end{itemize}
-    }
-  \end{minipage}\hfill
-  \begin{minipage}[t]{0.51\linewidth}\vspace{0pt}
-    \centering
-    \includegraphics[width=\linewidth,height=10.3cm,keepaspectratio]{figures/model/fig3_spatial_and_cw_nonuniqueness.pdf}\\[1.5mm]
-    {\footnotesize\color{muted} 2D elliptical PDE $T(x,y)$ across $2.5\,\mu\mathrm{m}$ hole, radial decay, $77\,\mathrm{K}$ CW EELS calibration audit, and CW non-uniqueness.}
-  \end{minipage}
-}
-
-% ==============================================================================
-% SLIDE 2: MULTI-SCALE THERMAL THEORY & CW NON-UNIQUENESS (0:25 - 0:52)
-% ==============================================================================
-\slideframe{2}{2. Multi-Scale Thermal Transport \& Limits of CW Calibration}{%
-  \begin{minipage}[t]{0.465\linewidth}\vspace{0pt}
-    {\normalsize
-    \textbf{\color{accent}Analytical Foundation ($C\,\dot{\Delta T}=P_{\mathrm{abs}}-G\Delta T$):}
-    \vspace{1.5mm}
-    \begin{itemize}\setlength{\itemsep}{2.2mm}\setlength{\leftmargini}{1.3em}
-      \item Single-mode ratio $R(\tau)=\frac{1-e^{-0.0003/\tau}}{1-e^{-0.010/\tau}}\in(0.03,1)$ requires $\tau>\mathbf{100.1\,\mu\mathrm{s}}$ for $5\%$ drop and $\tau>\mathbf{432.8\,\mu\mathrm{s}}$ for $50\%$ drop.
-      \item \textbf{Self-Adjoint Passive PDE:} Collocated heating gives $\Delta T(t)=P\sum_i R_i(1-e^{-t/\tau_i})$ with $R_i\ge 0$, so $R_{\mathrm{multi}}=\sum_i w_i R_{\mathrm{single}}(\tau_i)$ is a strict convex combination.
-      \item \textbf{CW Non-Uniqueness Theorem:} $77\,\mathrm{K}$ CW EELS ($17.0\,\mathrm{K/mW}$; Tongay OLS $17.88\,\mathrm{K/mW}$) fixes $R_{\mathrm{CW}}$ ($\eta_{\mathrm{deliv}}=0.2623$, modeled $16.89\,\mathrm{K/mW}$) yet constrains \textbf{zero} heat capacities $C_i$.
-    \end{itemize}
-    \vspace{3mm}
-    \textbf{\color{accent}First-Principles Timescale Separation:}\\[1.5mm]
+\slideframe{1}{1. Physical Explanation: Beam Geometry, Multi-Scale Transport \& CW Limits}{%
+  \begin{minipage}[t]{0.475\linewidth}\vspace{0pt}
+    \colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small
+      \textbf{\color{accent}Physical Mechanism:} Heat transport in $\mathrm{a\text{-}WSe}_x$/monolayer TEM membranes splits into \textbf{nanosecond aperture conduction} and \textbf{millisecond porous-$\mathrm{SiN_x}$ window diffusion}.
+    }}\\[2.5mm]
     {\small
+    \begin{itemize}\setlength{\itemsep}{2mm}\setlength{\leftmargini}{1.25em}
+      \item \textbf{Verified $785\,\mathrm{nm}$ Beam ($40^\circ$ tilt):} Specimen-plane $1/e^2$ radii $w_x=3.7\,\mu\mathrm{m}$, $w_y=5.2\,\mu\mathrm{m}$ (no tilt double-counting): $\mathbf{14.93\%}$ hits the central $2.5\,\mu\mathrm{m}$ hole, $\mathbf{10.51\%}$ neighboring holes, and $\mathbf{74.57\%}$ the coated $200\,\mathrm{nm}$ $\mathrm{SiN_x}$ web ($n d\approx 0.51\lambda$ half-wave slab; $\alpha_{\mathrm{MoSe2+WSe}_x}=10.60\%$, $\alpha_{\mathrm{Gr+WSe}_x}=7.27\%$).
+      \item \textbf{Passive PDE \& CW Non-Uniqueness:} Collocated heating gives $\Delta T(t)=P\sum_i R_i(1-e^{-t/\tau_i})$ ($R_i\ge 0$). Steady-state $77\,\mathrm{K}$ CW EELS ($\sim 17\,\mathrm{K/mW}$) fixes $R_{\mathrm{CW}}$ via an \textbf{effective fitted calibration factor} $\eta_{\mathrm{eff}}=0.2623$, yet constrains \textbf{zero} heat capacities $C_i$.
+    \end{itemize}
+    \vspace{1.8mm}
+    {\footnotesize
     \begin{tabular}{@{}lll@{}}
       \toprule
-      \textbf{Physical Subsystem} & \textbf{Timescale $\tau$} & \textbf{State at $300\,\mu\mathrm{s}$} \\
+      \textbf{Subsystem} & \textbf{Timescale $\tau$} & \textbf{State at $300\,\mu\mathrm{s}$} \\
       \midrule
-      Hole ($\mathrm{WSe}_x$/Graphene) & $\mathbf{1.86\,\mathrm{ns}}$ & $100\%$ saturated \\
-      Hole ($\mathrm{WSe}_x/\mathrm{MoSe_2}$) & $\mathbf{43.1\,\mathrm{ns}}$ & $100\%$ saturated \\
+      Suspended hole ($\mathrm{WSe}_x$/Gr) & $\mathbf{1.86\,\mathrm{ns}}$ & $100\%$ saturated \\
+      Suspended hole ($\mathrm{WSe}_x/\mathrm{MoSe_2}$) & $\mathbf{43.1\,\mathrm{ns}}$ & $100\%$ saturated \\
       $\mathrm{SiN_x}$ near-spot ($4.4\,\mu\mathrm{m}$) & $\mathbf{0.76\,\mu\mathrm{s}}$ & $100\%$ saturated \\
       $\mathrm{SiN_x}$ window ($250\,\mu\mathrm{m}$) & $\mathbf{3.40\,\mathrm{ms}}$ & $L_{\mathrm{diff}}=62\,\mu\mathrm{m}$ ($R_{\mathrm{rim}}=0.66$) \\
       \bottomrule
@@ -101,81 +69,104 @@
     }
     }
   \end{minipage}\hfill
-  \begin{minipage}[t]{0.51\linewidth}\vspace{0pt}
+  \begin{minipage}[t]{0.50\linewidth}\vspace{0pt}
     \centering
-    \vspace{4mm}
+    \vspace{3mm}
     \includegraphics[width=\linewidth,height=9.8cm,keepaspectratio]{figures/model/fig2_regime_map.pdf}\\[2mm]
-    {\footnotesize\color{muted} Pulse-width vs.\ thermal-timescale regime map placing fast hole modes ($\tau\sim 43\,\mathrm{ns}$) and logarithmic $\mathrm{SiN_x}$ window spreading ($\tau\sim 3.4\,\mathrm{ms}$).}
+    {\footnotesize\color{muted} Single-mode temperature-rise ratio $R(\tau)$ requires $\tau>100.1\,\mu\mathrm{s}$ ($-5\%$) and $\tau>432.8\,\mu\mathrm{s}$ ($-50\%$); coupled 2-field PDE yields $R_{\mathrm{mean}}=0.767$.}
   \end{minipage}
 }
 
 % ==============================================================================
-% SLIDE 3: THREE-CASE PREDICTIONS, SPATIAL GRADIENT & TEM MOVIES (0:52 - 1:20)
+% SLIDE 2: DECISIVE NUMERICAL RESULT (TEMPERATURE RISE VS INTEGRATED QUANTITIES)
 % ==============================================================================
-\slideframe{3}{3. Three-Case Heating/Cooling Results \& In Situ Movie Synthesis}{%
-  \begin{minipage}[t]{0.485\linewidth}\vspace{0pt}
+\slideframe{2}{2. Decisive Numerical Result: Temperature Rise vs.\ Integrated Metrics}{%
+  \colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small
+    \textbf{\color{accent}Headline Prediction ($9.2\,\mathrm{mW}$, $T_0=298.0\,\mathrm{K}$):} Reducing pulse duration from $10\,\mathrm{ms}$ to $300\,\mu\mathrm{s}$ cuts incident energy \textbf{$33.3$-fold}, while predicted \textbf{centre temperature rise above $298\,\mathrm{K}$ ambient drops by only $17.5\%$ ($R_{\mathrm{center}}=0.825\in[0.689,0.963]$)} and \textbf{hole-averaged temperature rise above ambient drops by $23.3\%$ ($R_{\mathrm{mean}}=0.767\in[0.643,0.941]$)}---invariant to $\eta_{\mathrm{eff}}$!
+  }}\\[2.2mm]
+  \begin{minipage}[t]{0.53\linewidth}\vspace{0pt}
     \centering
-    \includegraphics[width=\linewidth,height=5.4cm,keepaspectratio]{figures/model/fig1_heating_cooling_cases.pdf}\\[2.2mm]
-    {\small
-    \setlength{\tabcolsep}{3.5pt}
-    \begin{tabular}{@{}lccc@{}}
+    \includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{figures/model/fig1_heating_cooling_cases.pdf}\\[1.5mm]
+    {\scriptsize
+    \setlength{\tabcolsep}{2.6pt}
+    \begin{tabular}{@{}lcccc@{}}
       \toprule
-      \textbf{Case ($9.2\,\mathrm{mW}, 298\,\mathrm{K}$)} & \textbf{Mean $T$ [Range]} & \textbf{Center $T$} & \textbf{$\Delta T_{\mathrm{c\text{-}rim}}$} \\
+      \textbf{Predicted Case ($9.2\,\mathrm{mW}$)} & \textbf{Cal.\ Mean [Range]} & \textbf{Cal.\ Ctr} & \textbf{Uncal.\ Mean/Ctr} & \textbf{$\Delta T_{\mathrm{c\text{-}rim}}$ Cal./Uncal.} \\
       \midrule
-      1: Graphene, $10\,\mathrm{ms}$ & $\mathbf{398.1\,\mathrm{K}}$ $[330,469]$ & $400.8\,\mathrm{K}$ & $5.5\,\mathrm{K}$ \\
-      2: $\mathrm{MoSe_2}$, $10\,\mathrm{ms}$ & $\mathbf{541.8\,\mathrm{K}}$ $[382,712]$ & $622.0\,\mathrm{K}$ & $158.1\,\mathrm{K}$ \\
-      3: $\mathrm{MoSe_2}$, $300\,\mu\mathrm{s}$ & $\mathbf{485.0\,\mathrm{K}}$ $[369,633]$ & $565.1\,\mathrm{K}$ & $158.1\,\mathrm{K}$ \\
+      1: Graphene, $10\,\mathrm{ms}$ & $\mathbf{398.1\,\mathrm{K}}$ $[330,469]$ & $400.8\,\mathrm{K}$ & $679.7/690.1\,\mathrm{K}$ & $5.5 / 20.8\,\mathrm{K}$ \\
+      2: $\mathrm{MoSe_2}$, $10\,\mathrm{ms}$ & $\mathbf{541.8\,\mathrm{K}}$ $[382,712]$ & $622.0\,\mathrm{K}$ & $1227.6/1533.1\,\mathrm{K}$ & $158.1 / 602.6\,\mathrm{K}$ \\
+      3: $\mathrm{MoSe_2}$, $300\,\mu\mathrm{s}$ & $\mathbf{485.0\,\mathrm{K}}$ $[369,633]$ & $565.1\,\mathrm{K}$ & $1011.0/1316.4\,\mathrm{K}$ & $158.1 / 602.6\,\mathrm{K}$ \\
       \bottomrule
     \end{tabular}
-    }\\[2.2mm]
-    \colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\footnotesize
-      \textbf{\color{accent}Scale-Invariant Ratio:} $R_{\mathrm{center}}=\mathbf{0.825}$ ($-17.5\%$), $R_{\mathrm{mean}}=\mathbf{0.767}$ ($-23.3\%$), strictly invariant to $\eta_{\mathrm{deliv}}$! Zero $0.5\,\mathrm{Hz}$ ($2\,\mathrm{s}$) thermal pile-up.
-    }}
+    }\\[1.2mm]
+    {\scriptsize\color{muted} \textbf{Three Distinct Integrated Reductions ($300\,\mu\mathrm{s}$ vs.\ $10\,\mathrm{ms}$):} (a) Total response $\int_0^\infty\Delta T\,dt$: $\mathbf{33.3\times}$; (b) Pulse-on impulse $\int_0^{t_p}\Delta T\,dt$: $\mathbf{45.1\times}$; (c) Illustrative Arrhenius ($E_a=1\,\mathrm{eV}$, calibrated curve): $\mathbf{\sim 256\times}$ ($E_a$ \& $T$-scale dependent).}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.45\linewidth}\vspace{0pt}
+    \centering
+    \includegraphics[width=\linewidth,height=7.8cm,keepaspectratio]{figures/model/fig3_spatial_and_cw_nonuniqueness.pdf}\\[1mm]
+    {\scriptsize\color{muted} Predicted $\Delta T_{\mathrm{ctr\text{-}rim}}=158.1\,\mathrm{K}$ (1D) / $159.1\,\mathrm{K}$ (2D, $2.1\,\mathrm{K}$ rim anisotropy) at $300\,\mu\mathrm{s}$; $\eta_{\mathrm{eff}}=0.2623$ absorbs delivery, alignment, $\alpha$ \& conductance uncertainties.}
+  \end{minipage}
+}
+
+% ==============================================================================
+% SLIDE 3: EXPERIMENTAL MOVIE IMAGES (OBSERVATIONS VS PROPOSED MECHANISMS)
+% ==============================================================================
+\slideframe{3}{3. In Situ TEM Movies at $9.2\,\mathrm{mW}$: Observations vs.\ Mechanisms}{%
+  \begin{minipage}[t]{0.49\linewidth}\vspace{0pt}
+    \centering
+    \includegraphics[width=\linewidth,height=7.25cm,keepaspectratio]{figures/experiment/fig_exp1_graphene_9p2mW.pdf}
   \end{minipage}\hfill
   \begin{minipage}[t]{0.49\linewidth}\vspace{0pt}
     \centering
-    \begin{minipage}[t]{0.49\linewidth}
-      \includegraphics[width=\linewidth,height=5.6cm,keepaspectratio]{figures/experiment/fig_exp1_graphene_9p2mW.pdf}
-    \end{minipage}\hfill
-    \begin{minipage}[t]{0.49\linewidth}
-      \includegraphics[width=\linewidth,height=5.6cm,keepaspectratio]{figures/experiment/fig_exp2_mose2_9p2mW.pdf}
-    \end{minipage}\\[2.5mm]
-    \colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small
-      \textbf{\color{accent}Movies S1 vs.\ S2 at $9.2\,\mathrm{mW}$ (Frames 76--80, 75 prior pulses):}
-      \vspace{1mm}
-      \begin{itemize}\footnotesize\setlength{\itemsep}{1.5mm}\setlength{\leftmargini}{1.2em}
-        \item \textbf{Movie S1 (Graphene, $398\,\mathrm{K}$, Regime I):} Se-rich vertical $\mathrm{WSe}_{2+x}$ $(002)$ fringes ($d=0.668\pm 0.022\,\mathrm{nm}$ real-space; $0.73\,\mathrm{nm}$ FFT; $7.95\%$ area fraction).
-        \item \textbf{Movie S2 ($\mathrm{MoSe_2}$, $622\,\mathrm{K}$ center, Regime II):} Vertical ribbons suppressed $\mathbf{13.7\times}$ ($0.58\%$); planar poly-$\{100\}$ $\mathrm{WSe_2}$ $+40\%$, preceding $\mathbf{8.5\times}$ epitaxial Bragg surge at $13.4\text{--}14.9\,\mathrm{mW}$.
+    \includegraphics[width=\linewidth,height=7.25cm,keepaspectratio]{figures/experiment/fig_exp2_mose2_9p2mW.pdf}
+  \end{minipage}\\[2mm]
+  \begin{minipage}[t]{0.485\linewidth}\vspace{0pt}
+    \colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\footnotesize
+      \textbf{\color{accent}Measured Observations (Frames 76--80, after 75 staircase pulses):}
+      \vspace{0.8mm}
+      \begin{itemize}\setlength{\itemsep}{0.8mm}\setlength{\leftmargini}{1.2em}
+        \item \textbf{Movie S1 (Graphene, $0.0296\,\mathrm{nm/px}$):} Vertical $(002)$ fringes with $d_{002}=0.668\pm 0.022\,\mathrm{nm}$ ($0.73\,\mathrm{nm}$ FFT) covering $\mathbf{7.95\%}$ area; collapses at $13.4\,\mathrm{mW}$.
+        \item \textbf{Movie S2 ($\mathrm{MoSe_2}$, $0.0591\,\mathrm{nm/px}$):} Vertical ribbons suppressed $\mathbf{13.7\times}$ ($\mathbf{0.58\%}$); off-axis planar poly-$\{100\}$ rises $+40\%$, preceding $8.5\times$ aligned Bragg surge at $13.4\text{--}14.9\,\mathrm{mW}$.
+      \end{itemize}
+    }}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.495\linewidth}\vspace{0pt}
+    \colorbox{warnbg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\footnotesize\color{warnink}
+      \textbf{Proposed Mechanisms vs.\ Non-Validation Caveat:}
+      \vspace{0.8mm}
+      \begin{itemize}\setlength{\itemsep}{0.8mm}\setlength{\leftmargini}{1.2em}
+        \item \textbf{Not Temperature Validation:} Post-pulse $4\,\mathrm{fps}$ HRTEM morphology (and ex situ E-chip heating) does \textbf{not} independently validate predicted transient temperatures.
+        \item \textbf{Coupled Thermal + Epitaxial Drivers:} Morphology differences reflect \textbf{both} higher predicted $\Delta T$ on lower-$\kappa$ $\mathrm{MoSe_2}$ \textbf{and} distinct substrate chemistry + $0.4\%$-lattice-matched vdW epitaxy (vs.\ $25.8\%$ mismatch on graphene).
       \end{itemize}
     }}
   \end{minipage}
 }
 
 % ==============================================================================
-% SLIDE 4: VERDICT, FOLLOW-UP EXPERIMENT & FALSIFIABLE TEST (1:20 - 1:45)
+% SLIDE 4: CONCRETE NEXT EXPERIMENT & DECISION-CHANGING MEASUREMENT
 % ==============================================================================
-\slideframe[]{4}{4. Decision, Follow-Up TEM Experiment \& Falsifiable Overturning Test}{%
-  \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}
+\slideframe[]{4}{4. Principal Next Experiment \& Decision-Changing Measurement}{%
+  \begin{minipage}[t]{0.475\linewidth}\vspace{0pt}
     \colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small
-      \textbf{\color{accent}Verdict on $300\,\mu\mathrm{s}$ at $9.2\,\mathrm{mW}$:} \textbf{WORTH TESTING} to decouple peak temperature ($\sim 80\%$ retained) from $33.3\times$ shorter $\mathrm{Se}$-loss dwell time ($256\times$ lower $1\,\mathrm{eV}$ Arrhenius dose)---step power to $14\text{--}18\,\mathrm{mW}$ for rapid epitaxy, and track radial ROI $r/r_h$ ($\Delta T_{\mathrm{c\text{-}rim}}=158\,\mathrm{K}$ unchanged at $300\,\mu\mathrm{s}$).
-    }}\\[2.8mm]
-    {\small
-    \textbf{\color{accent}Recommended Two-Arm Follow-Up ($0.5\,\mathrm{Hz}$, $r\le 0.3\,\mu\mathrm{m}$):}
-    \vspace{1.2mm}
-    \begin{enumerate}\setlength{\itemsep}{2mm}\setlength{\leftmargini}{1.4em}
-      \item \textbf{Fixed Peak Power ($9.2$ \& $13.5\,\mathrm{mW}$), Matched On-Time ($N t_p=50\,\mathrm{ms}$):} Sweep $t_p\in[100\,\mathrm{ns}, 10\,\mathrm{ms}]$. Predicts mild $\mathrm{SiN_x}$-window step ($0.3\text{--}3\,\mathrm{ms}$), plateau ($1\text{--}100\,\mu\mathrm{s}$), and sharp quench below $\tau_{\mathrm{hole}}\sim 43\,\mathrm{ns}$.
-      \item \textbf{Safe Fixed-Energy Arm ($E_p=2.76\,\mu\mathrm{J}$, $t_p\ge 185\,\mu\mathrm{s}$ only):} \textcolor{warnink}{\textbf{Hazard:}} Holding $E_p$ constant below $100\,\mu\mathrm{s}$ spikes $P_{\mathrm{peak}}\ge 28\text{--}276\,\mathrm{mW}$, vaporizing the hole center ($\tau_{\mathrm{hole}}\ll t_p$).
-    \end{enumerate}
-    }\par\vspace{2.5mm}
+      \textbf{\color{accent}Principal Recommendation:} Directly compare \textbf{$300\,\mu\mathrm{s}$ vs.\ $10\,\mathrm{ms}$ pulses at unchanged nominal power ($9.2\,\mathrm{mW}$, $0.5\,\mathrm{Hz}$, 5 pulses)} on adjacent virgin $\mathrm{a\text{-}WSe}_x/\mathrm{MoSe_2}$ holes at \textbf{fixed radial ROI $r/r_h\le 0.25$} (controlling for the predicted $158\,\mathrm{K}$ radial gradient).
+    }}\\[2.5mm]
+    {\footnotesize
+    \textbf{\color{accent}Follow-Up Sweep \& Pulse-Energy Scaling:}
+    \vspace{1mm}
+    \begin{itemize}\setlength{\itemsep}{1.6mm}\setlength{\leftmargini}{1.25em}
+      \item \textbf{Matched Cumulative On-Time Follow-Up ($50\,\mathrm{ms}$ at $9.2\,\mathrm{mW}$):} Compare $167\times 300\,\mu\mathrm{s}$ vs.\ $5\times 10\,\mathrm{ms}$ pulses across $t_p\in[100\,\mathrm{ns},10\,\mathrm{ms}]$, \textbf{explicitly noting the differing thermal-cycle counts ($167$ vs.\ $5$ cycles)}.
+      \item \textbf{Constant Single-Pulse Energy Contrast ($E_p=2.76\,\mu\mathrm{J}$):} Holding $E_p$ constant forces nominal peak power $P=E_p/t_p$ and predicted peak $\Delta T\propto 1/t_p$ (for $t_p\gg\tau_{\mathrm{hole}}=43.1\,\mathrm{ns}$), confounding pulse width with large peak-temperature excursions.
+    \end{itemize}
+    }\par\vspace{2.2mm}
     \colorbox{warnbg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\footnotesize\color{warnink}
-      \textbf{One Measurement That Overturns Recommendation:} Compare $167\times 300\,\mu\mathrm{s}$ vs.\ $5\times 10\,\mathrm{ms}$ pulses at $9.2\,\mathrm{mW}$ ($50\,\mathrm{ms}$ on-time). If SAED $\{100\}$ ring rise $\Delta I_{\{100\}}/I_{\mathrm{bg}}<0.05$ (or gated EELS exciton shift ratio $<0.50$, i.e.\ $\tau_{\mathrm{eff}}>433\,\mu\mathrm{s}$), fixed-power $9.2\,\mathrm{mW}$ is overturned!
+      \textbf{One Measurement Capable of Changing Recommendation:} Measure gated low-loss EELS exciton-A shift ratio $\Delta E_A(300\,\mu\mathrm{s})/\Delta E_A(10\,\mathrm{ms})$ at unchanged $9.2\,\mathrm{mW}$ (plus central SAED $\{100\}$ ring intensity $\Delta I_{\{100\}}/I_{\mathrm{bg}}$ after $167\times 300\,\mu\mathrm{s}$ pulses). If $\Delta E_A(300\,\mu\mathrm{s})/\Delta E_A(10\,\mathrm{ms})<0.50$ ($\tau_{\mathrm{eff}}>433\,\mu\mathrm{s}$) or $\Delta I_{\{100\}}/I_{\mathrm{bg}}<0.05$, our unchanged-power recommendation changes.
     }}
   \end{minipage}\hfill
-  \begin{minipage}[t]{0.50\linewidth}\vspace{0pt}
+  \begin{minipage}[t]{0.505\linewidth}\vspace{0pt}
     \centering
     \vspace{1mm}
     \includegraphics[width=\linewidth,height=10.3cm,keepaspectratio]{figures/model/fig4_sensitivity_and_experiment_design.pdf}\\[1.5mm]
-    {\footnotesize\color{muted} Parameter sensitivity tornado on peak $T$ and $R$, plus predicted $100\,\mathrm{ns}\text{--}10\,\mathrm{ms}$ matched-on-time signature.}
+    {\footnotesize\color{muted} Parameter sensitivity on predicted $T_{\mathrm{mean}}$ vs.\ $\eta_{\mathrm{eff}}$-invariant rise ratio $R_{\mathrm{mean}}$, and fixed-power ($9.2\,\mathrm{mW}$) vs.\ constant-energy ($P=E_p/t_p$) scaling.}
   \end{minipage}
 }
 

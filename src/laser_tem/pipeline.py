@@ -1745,8 +1745,8 @@ def make_fig4_sensitivity_and_design(
         "measured": "#1B365D",
     }
     pretty_names = {
-        "eta_deliv_full_envelope": "$\\eta_{\\mathrm{deliv}}$ (full env. to 1.0)",
-        "eta_deliv_cw_fitted": "$\\eta_{\\mathrm{deliv}}$ (CW-fitted)",
+        "eta_deliv_full_envelope": "$\\eta_{\\mathrm{eff}}$ (full env. to 1.0)",
+        "eta_deliv_cw_fitted": "$\\eta_{\\mathrm{eff}}$ (CW-fitted factor)",
         "kappa_SiNx_300K": "$\\kappa_{\\mathrm{SiNx}}$ (300 K)",
         "kappa_MoSe2_1L_coated": "$\\kappa_{\\mathrm{MoSe2}}$ (coated)",
         "alpha_stack_MoSe2_WSex": "$\\alpha_{\\mathrm{MoSe2+WSex}}$",
@@ -1775,7 +1775,6 @@ def make_fig4_sensitivity_and_design(
             hi_v = float(row[f"{col_key}_max"])
             col = cat_colors.get(row["category"], "#666666")
             ax.barh(yi, hi_v - lo_v, left=lo_v, height=0.62, color=col, alpha=0.84, edgecolor="#222222", lw=0.6, zorder=3)
-            # Mark nominal dot
             ax.scatter([nom], [yi], color="white", edgecolor="#111111", s=16, zorder=4)
 
         ax.set_yticks(y_pos)
@@ -1786,8 +1785,8 @@ def make_fig4_sensitivity_and_design(
 
     _draw_tornado(
         ax1, "T_mean_case3_K",
-        "Sensitivity of Absolute $T_{\\mathrm{mean}}$ (Case 3, 300 $\\mu$s)",
-        "End-of-pulse hole-mean temperature (K)",
+        "Sensitivity of Predicted $T_{\\mathrm{mean}}$ (Case 3, 300 $\\mu$s)",
+        "Predicted end-of-pulse hole-mean temperature (K)",
         top_n=8,
     )
     add_panel_label(ax1, "a", x=-0.30, y=1.05)
@@ -1799,12 +1798,11 @@ def make_fig4_sensitivity_and_design(
         top_n=8,
     )
     ax2.text(
-        0.04, 0.14,
-        "Scale factors ($\\eta_{\\mathrm{deliv}},\\,\\alpha_{\\mathrm{stack}}$)\ncancel identically ($\\Delta R = 0$)",
-        transform=ax2.transAxes, fontsize=7.3, fontweight="bold", color="#1B365D",
+        0.03, 0.08,
+        "Effective scale factors\n($\\eta_{\\mathrm{eff}},\\,\\alpha$) cancel ($\\Delta R = 0$)",
+        transform=ax2.transAxes, fontsize=7.2, fontweight="bold", color="#1B365D",
         bbox=dict(boxstyle="round,pad=0.25", fc="#EEF4FA", ec="#1B365D", lw=0.8),
     )
-    # Shared category legend on panel a
     from matplotlib.patches import Patch
     cat_handles = [
         Patch(facecolor=cat_colors["fitted"], edgecolor="#222", lw=0.6, label="fitted"),
@@ -1815,58 +1813,70 @@ def make_fig4_sensitivity_and_design(
     ax1.legend(handles=cat_handles, loc="lower right", fontsize=7.0, title="Parameter category", title_fontsize=7.2)
     add_panel_label(ax2, "b", x=-0.28, y=1.05)
 
-    # Panel c: Follow-up experiment design (Arm A fixed power vs Arm B fixed energy + overturning threshold!)
+    # Panel c: Follow-up pulse-width experiment (Fixed 9.2 mW vs Constant pulse energy 2.76 uJ)
     df_exp = sens_bundle["df_exp"]
     tp_us = df_exp["pulse_width_us"].to_numpy()
     T_9p2 = df_exp["T_center_fixed_9p2mW_K"].to_numpy()
-    T_13p5 = df_exp["T_center_fixed_13p5mW_K"].to_numpy()
     T_fixE = df_exp["T_center_fixed_energy_2p76uJ_K"].to_numpy()
 
-    ax3.semilogx(tp_us, T_9p2, color=PALETTE["navy"], lw=2.3, label="Arm A: Fixed power $P=9.2$ mW (matched $N\\cdot t_p = 50$ ms)")
-    ax3.semilogx(tp_us, T_13p5, color=PALETTE["teal"], lw=2.0, ls="--", label="Arm A (high): Fixed power $P=13.5$ mW (epitaxial Regime II)")
-
-    # Clip Arm B visual curve cleanly at 1650 K and shade ablation hazard zone!
-    safe_mask = T_fixE <= 1650.0
-    ax3.semilogx(tp_us[safe_mask], T_fixE[safe_mask], color=PALETTE["vermilion"], lw=2.2, ls="-.", label="Arm B: Fixed pulse energy $E_p = 2.76\\,\\mu$J ($P = E_p/t_p$)")
-
-    # Hazard shading & physical thresholds (cleanly separated from legend!)
-    ax3.axhspan(1100.0, 1650.0, color=PALETTE["vermilion"], alpha=0.10)
-    ax3.text(
-        1.55e4, 1490,
-        "High-peak-power Se loss / ablation hazard ($T > 1100$ K)",
-        fontsize=7.8, color="#8F1D2C", ha="right", fontweight="bold",
-        bbox=dict(boxstyle="round,pad=0.2", fc="#FFF3F4", ec="none", alpha=0.8),
+    ax3.semilogx(
+        tp_us, T_9p2, color=PALETTE["navy"], lw=2.4,
+        label="Principal test: Fixed nominal power $P = 9.2$ mW (300 $\\mu$s vs. 10 ms)",
     )
-    ax3.axhline(573.0, color="#555555", lw=0.9, ls=":")
-    ax3.text(0.22, 588, "Regime II layered WSe$_2$ (~573 K)", fontsize=7.4, color="#333333", ha="left")
-    ax3.axhline(433.0, color="#7A5C12", lw=0.9, ls=":")
-    ax3.text(1.55e4, 446, "Regime I onset (~433 K)", fontsize=7.4, color="#7A5C12", ha="right")
+    clip_mask = T_fixE <= 1450.0
+    ax3.semilogx(
+        tp_us[clip_mask], T_fixE[clip_mask], color=PALETTE["vermilion"], lw=2.2, ls="-.",
+        label="Constant pulse energy $E_p = 2.76\\,\\mu$J ($P = E_p/t_p \\propto 1/t_p$)",
+    )
 
+    # Highlight physical regimes cleanly without unsupported hazard/threshold claims
     ax3.axvspan(0.01, 0.12, color="#FF9F1C", alpha=0.16)
-    ax3.text(0.032, 920, "Hole quench\n($t_p \\lesssim \\tau_{\\mathrm{hole}}$)", fontsize=7.5, ha="center", color="#9A5B00", fontweight="bold")
-    ax3.axvline(300.0, color=PALETTE["mose2_300us"], lw=1.2, ls=":")
-    ax3.axvline(10000.0, color=PALETTE["mose2_10ms"], lw=1.2, ls=":")
-    ax3.text(350.0, 1140, "300 $\\mu$s", fontsize=7.4, color=PALETTE["mose2_300us"], fontweight="bold")
-    ax3.text(11200.0, 1140, "10 ms", fontsize=7.4, color=PALETTE["mose2_10ms"], fontweight="bold")
-    ax3.scatter([300.0, 10000.0], [float(np.interp(300.0, tp_us, T_9p2)), float(np.interp(10000.0, tp_us, T_9p2))], color=PALETTE["navy"], s=48, zorder=6)
+    ax3.text(
+        0.032, 900, "Hole-mode rolloff\n($t_p \\lesssim \\tau_{\\mathrm{hole}} \\approx 43$ ns)",
+        fontsize=7.6, ha="center", color="#9A5B00", fontweight="bold",
+    )
+    ax3.axvline(300.0, color=PALETTE["mose2_300us"], lw=1.3, ls=":")
+    ax3.axvline(10000.0, color=PALETTE["mose2_10ms"], lw=1.3, ls=":")
 
-    T_overturn = 298.0 + 0.5 * (float(np.interp(10000.0, tp_us, T_9p2)) - 298.0)
+    T_300 = float(np.interp(300.0, tp_us, T_9p2))
+    T_10m = float(np.interp(10000.0, tp_us, T_9p2))
+    ax3.scatter([300.0, 10000.0], [T_300, T_10m], color=PALETTE["navy"], s=54, zorder=6)
+    ax3.text(350.0, 1180, "300 $\\mu$s", fontsize=7.6, color=PALETTE["mose2_300us"], fontweight="bold")
+    ax3.text(11200.0, 1180, "10 ms", fontsize=7.6, color=PALETTE["mose2_10ms"], fontweight="bold")
+
+    ax3.annotate(
+        f"Unchanged 9.2 mW:\n{T_10m:.0f} K $\\rightarrow$ {T_300:.0f} K\n($-17.5\\%$ in $\\Delta T$ above 298 K)",
+        xy=(10000.0, T_10m), xytext=(1500.0, 825),
+        fontsize=7.5, color=PALETTE["navy"], fontweight="bold", ha="center",
+        bbox=dict(boxstyle="round,pad=0.25", fc="#EEF4FA", ec=PALETTE["navy"], lw=0.8),
+        arrowprops=dict(arrowstyle="->", color=PALETTE["navy"], lw=0.9),
+    )
+
+    ax3.annotate(
+        "Constant $E_p$ drives\n$P$ and $\\Delta T \\propto 1/t_p$",
+        xy=(90.0, float(np.interp(90.0, tp_us, T_fixE))), xytext=(5.5, 1020),
+        fontsize=7.5, color="#8F1D2C", fontweight="bold",
+        bbox=dict(boxstyle="round,pad=0.24", fc="#FFF3F4", ec=PALETTE["vermilion"], lw=0.75),
+        arrowprops=dict(arrowstyle="->", color=PALETTE["vermilion"], lw=0.9),
+    )
+
+    T_overturn = 298.0 + 0.5 * (T_10m - 298.0)
     ax3.scatter([300.0], [T_overturn], color=PALETTE["vermilion"], marker="X", s=68, zorder=7)
     ax3.annotate(
-        f"Overturning threshold:\n$R < 0.50$ ($T < {T_overturn:.0f}$ K)\nor no SAED {{100}} at $167\\times 300\\,\\mu$s",
-        xy=(300.0, T_overturn), xytext=(2.8, 820),
-        fontsize=7.6, color="#8F1D2C", fontweight="bold",
-        bbox=dict(boxstyle="round,pad=0.28", fc="#FFF3F4", ec=PALETTE["vermilion"], lw=0.8),
+        f"Decision-changing observation:\nmeasured $R < 0.50$ ($T < {T_overturn:.0f}$ K)\nor no {{100}} crystallinity in $167\\times 300\\,\\mu$s",
+        xy=(300.0, T_overturn), xytext=(2.5, 690),
+        fontsize=7.4, color="#8F1D2C", fontweight="bold",
+        bbox=dict(boxstyle="round,pad=0.26", fc="#FFF8F8", ec=PALETTE["vermilion"], lw=0.8),
         arrowprops=dict(arrowstyle="->", color=PALETTE["vermilion"], lw=1.0),
     )
 
     ax3.set_xlim(1e-2, 2.0e4)
-    ax3.set_ylim(280, 1650)
+    ax3.set_ylim(280, 1450)
     ax3.set_xlabel("Laser pulse width $t_p$ ($\\mu$s, log scale)")
-    ax3.set_ylabel("MoSe$_2$ hole-center peak temperature (K)")
-    ax3.set_title("Recommended Follow-Up Pulse-Width Experiment: Fixed Power (Arm A) vs. Fixed Energy (Arm B)")
+    ax3.set_ylabel("Predicted MoSe$_2$ center temperature (K)")
+    ax3.set_title("Follow-Up Pulse-Width Experiment: Fixed Power (9.2 mW) vs. Constant Pulse Energy ($2.76\\,\\mu$J)")
     ax3.grid(True, which="major")
-    ax3.legend(loc="upper left", fontsize=7.5, ncol=1, borderpad=0.35, framealpha=0.95)
+    ax3.legend(loc="upper left", fontsize=7.6, ncol=1, borderpad=0.35, framealpha=0.95)
     add_panel_label(ax3, "c", x=-0.06, y=1.05)
 
     paths = save_figure(fig, os.path.join(root, "figures", "model"), "fig4_sensitivity_and_experiment_design")

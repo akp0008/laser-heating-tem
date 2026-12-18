@@ -1,21 +1,21 @@
-# 105-Second Video Presentation Script (`~135 wpm`, Timed Slide-by-Slide)
+# 105-Second Video Presentation Script (`199` Spoken Words, Timed Slide-by-Slide)
 
 **Challenge 2.9 — Microscopy Hackathon 3:** *How does pulse width change laser heating in a TEM?*  
 **Presenter:** Ayush Kumar Pandey, Department of Physics, Indian Institute of Technology Roorkee, India  
-**Target Duration:** $105\,\mathrm{seconds}$ ($1\,\mathrm{min}\;45\,\mathrm{s}$) at natural technical speaking pace ($\sim 135\text{--}140\,\mathrm{words/min}$; exact spoken script $= 246\,\mathrm{words}$).
+**Spoken Word Count:** $199\,\mathrm{words}$ ($50 + 50 + 48 + 51$, strictly within $195\text{--}205\,\mathrm{words}$; $\sim 105\,\mathrm{s}$ at $\sim 115\,\mathrm{wpm}$ with brief slide transitions).
 
 ---
 
 ## Slide-by-Slide Spoken Script
 
-### Slide 1 — Problem, Geometry & Optical Physics (`0:00 – 0:25`, 58 words)
-In situ laser heating inside a TEM lets us watch amorphous tungsten selenide crystallize on atomically thin monolayers, but temperatures during millisecond and microsecond pulses are unmeasured. Using Waviks' verified three-point-seven by five-point-two micrometer elliptical Gaussian beam at seven-eighty-five nanometers, fourteen-point-nine percent of incident power intersects the central two-point-five micrometer hole, while eighty-five percent heats the coated silicon-nitride web.
+### Slide 1 — Physical Explanation: Optics, Multi-Scale Timescales & CW Non-Uniqueness (`0:00 – 0:26`, 50 words)
+In situ TEM laser heating crystallizes amorphous tungsten selenide on monolayers, yet transient pulse temperatures are unmeasured. For the 3.7 by 5.2 micrometer beam at 785 nanometers, 14.9 percent hits the hole while 85.1 percent heats the silicon nitride web, giving 43.1 nanosecond hole equilibration versus 3.40 millisecond window diffusion.
 
-### Slide 2 — Multi-Scale Thermal Physics & CW Non-Uniqueness (`0:25 – 0:52`, 63 words)
-We prove that continuous-wave EELS calibration at seventy-seven Kelvin fixes steady-state resistance at seventeen Kelvin per milliwatt, yet leaves transient heating non-unique across the entire ratio interval from zero-point-zero-three to one. First-principles transport resolves this degeneracy: local hole equilibration takes just forty-three nanoseconds on molybdenum diselenide, whereas radial diffusion across the porous silicon-nitride window spans zero-point-eight microseconds to three-point-four milliseconds.
+### Slide 2 — Decisive Numerical Result: Temperature Rise vs. Integrated Thermal Metrics (`0:26 – 0:54`, 50 words)
+At unchanged 9.2 milliwatt laser power, shortening pulse duration from 10 milliseconds to 300 microseconds cuts incident energy 33.3-fold, yet lowers predicted center temperature rise above 298 Kelvin ambient by only 17.5 percent, and hole-averaged rise by 23.3 percent, while total thermal response drops 33.3-fold and pulse-on impulse drops 45.1-fold.
 
-### Slide 3 — Three-Case Results, Spatial Gradient & TEM Movies (`0:52 – 1:20`, 65 words)
-At nine-point-two milliwatts for ten milliseconds, graphene stays near three-hundred-ninety-eight Kelvin in Regime One, matching the zero-point-six-seven nanometer vertical ribbons quantified in Movie S1. Low-conductivity molybdenum diselenide reaches six-hundred-twenty-two Kelvin at hole center, driving planar two-dimensional domains in Movie S2 with a one-hundred-fifty-eight Kelvin center-to-edge drop. Shortening pulse width thirty-three-fold to three-hundred microseconds cuts peak temperature rise by only eighteen to twenty-three percent.
+### Slide 3 — Experimental Movies S1 & S2: Observations vs. Proposed Mechanisms (`0:54 – 1:20`, 48 words)
+In published 9.2 milliwatt staircase movies, graphene shows 0.67 nanometer vertical fringes across 8.0 percent area, whereas molybdenum diselenide suppresses vertical ribbons 13.7-fold and forms planar polycrystalline domains. Crucially, these micrographs are structural observations, not temperature validation, because substrate chemistry and van der Waals epitaxy also differ significantly.
 
-### Slide 4 — Verdict, Follow-Up Experiment & Falsifiable Test (`1:20 – 1:45`, 60 words)
-Therefore, three-hundred-microsecond pulses at nine-point-two milliwatts ARE worth testing to slash volatile selenium-loss dwell time thirty-three-fold without quenching peak temperature, while avoiding destructive peak-power spikes from fixed-energy microsecond pulses. We recommend a matched fifty-millisecond cumulative on-time pulse-width sweep from one-hundred nanoseconds to ten milliseconds: if one-hundred-sixty-seven three-hundred-microsecond pulses produce zero one-zero-zero SAED ring emergence, our constant-power recommendation is overturned.
+### Slide 4 — Principal Next Experiment & Decision-Changing Measurement (`1:20 – 1:45`, 51 words)
+We principally recommend directly comparing 300 microsecond and 10 millisecond pulses at unchanged 9.2 milliwatts on molybdenum diselenide at fixed radial ROI position. A matched 50 millisecond on-time follow-up tests 167 versus 5 thermal cycles: if gated EELS exciton-shift ratio falls below 0.50, or no crystalline ring emerges, our recommendation changes.

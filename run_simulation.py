@@ -90,7 +90,7 @@ def _parse_args(argv=None) -> argparse.Namespace:
         "--eta-deliv",
         type=float,
         default=None,
-        help="Specimen-plane optical delivery factor P_spec/P_nom (default: 0.2623 CW-calibrated; set 1.0 for unfitted).",
+        help="Effective CW-fitted calibration factor (default: 0.2623; set 1.0 for uncalibrated; may absorb delivery, alignment, absorptance, and conductance uncertainties).",
     )
     parser.add_argument(
         "--kappa-2d",
